@@ -1,0 +1,4597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hành Trình Năm 1911 - Anh Văn Ba Trên Tàu Đô Đốc Latouche-Tréville</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts hỗ trợ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-deep: #0d1b2a;
+      --navy-mid: #1b344d;
+      --wood-dark: #3b2012;
+      --wood-mid: #5e351e;
+      --parchment: #f6ebd6;
+      --parchment-dark: #e6d3b1;
+      --brass-gold: #c89b3c;
+      --brass-light: #f0d58c;
+      --ink-dark: #2a1d14;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: radial-gradient(circle at 50% 10%, #1d3b58 0%, #09131e 100%);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Khung giấy cổ điển viền gỗ & đồng thau */
+    .parchment-frame {
+      background: linear-gradient(145deg, #f9f1e1 0%, #ecd9b8 100%);
+      border: 4px solid var(--wood-mid);
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 2px var(--brass-gold),
+        inset 0 0 28px rgba(139, 90, 43, 0.16);
+      border-radius: 18px;
+    }
+
+    .order-paper {
+      background: linear-gradient(180deg, #fffdf7 0%, #f5ebd6 100%);
+      border: 2px solid #c89b3c;
+      box-shadow: inset 0 0 15px rgba(139, 90, 43, 0.1), 0 4px 12px rgba(0,0,0,0.12);
+      border-radius: 14px;
+    }
+
+    /* Nút bấm hàng hải đồng thau */
+    .btn-nautical {
+      background: linear-gradient(180deg, #deb558 0%, #b38327 100%);
+      color: #241508;
+      font-weight: 700;
+      border: 2px solid #6b4910;
+      border-radius: 12px;
+      box-shadow: 0 4px 0 #5c3d0c, 0 6px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-nautical:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-nautical:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #5c3d0c;
+    }
+    .btn-nautical:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-nautical-secondary {
+      background: linear-gradient(180deg, #274d6e 0%, #173147 100%);
+      color: #f5ead4;
+      font-weight: 600;
+      border: 2px solid #0e1e2b;
+      border-radius: 10px;
+      box-shadow: 0 3px 0 #0a151f;
+      transition: transform 0.08s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-nautical-secondary:hover { filter: brightness(1.1); }
+    .btn-nautical-secondary:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0a151f;
+    }
+
+    /* Canvas căn bếp */
+    #kitchen-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 3px solid var(--wood-dark);
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.3);
+      background: #2b1a10;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    /* Canvas cắt nguyên liệu */
+    #slice-canvas {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      border-radius: 14px;
+      border: 4px solid #5e351e;
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.3), 0 6px 16px rgba(0,0,0,0.25);
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Nút D-Pad ảo */
+    .dpad-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #4b2c1a 0%, #2f1a0e 100%);
+      color: #f0d58c;
+      border: 2px solid #c89b3c;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 #1c0f08;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .dpad-btn:active, .dpad-btn.active {
+      transform: translateY(2px);
+      background: #6b3f24;
+      box-shadow: 0 1px 0 #1c0f08;
+    }
+
+    /* Thanh nhiệt độ lò than */
+    .furnace-track {
+      background: linear-gradient(90deg, #3b82f6 0%, #3b82f6 32%, #22c55e 35%, #22c55e 65%, #ef4444 68%, #ef4444 100%);
+      border: 3px solid #3e2214;
+      border-radius: 999px;
+      position: relative;
+      height: 28px;
+    }
+
+    /* Đèn dầu ánh sáng ấm & chập chờn */
+    .lamp-desk-lit {
+      background: radial-gradient(circle at 18% 20%, rgba(255, 224, 130, 0.34) 0%, rgba(255, 249, 236, 0.96) 58%, #f3e4c6 100%);
+      transition: filter 0.35s ease, box-shadow 0.35s ease;
+    }
+    .lamp-desk-dim {
+      background: radial-gradient(circle at 18% 20%, rgba(251, 191, 36, 0.14) 0%, #dcd0ba 65%, #c5b69d 100%);
+      filter: brightness(0.84) sepia(0.18);
+      transition: filter 0.35s ease;
+    }
+
+    /* Thẻ kéo thả trên bàn khay */
+    .tray-rack-item {
+      touch-action: none;
+      user-select: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .tray-rack-item:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(94, 53, 30, 0.18);
+    }
+    .tray-rack-item.selected {
+      border-color: #d97706 !important;
+      background: #fef3c7 !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+      transform: scale(1.03);
+    }
+    .tray-rack-item.placed {
+      opacity: 0.42;
+      filter: grayscale(0.6);
+      cursor: default;
+    }
+
+    /* Canvas phụ trợ mini-game */
+    .mg-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 3px solid #5e351e;
+      box-shadow: inset 0 0 14px rgba(0,0,0,0.22), 0 4px 12px rgba(0,0,0,0.18);
+      touch-action: none;
+    }
+
+    /* Hiệu ứng rung khi chọn sai nguyên liệu */
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake {
+      animation: shakeAnim 0.35s ease-in-out;
+    }
+
+    /* Hoạt ảnh tàu lắc lư nhẹ ở màn hình mở đầu */
+    @keyframes shipBob {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    .ship-bob {
+      animation: shipBob 3.4s ease-in-out infinite;
+    }
+
+    /* Thông báo nổi (Toast) */
+    @keyframes toastPop {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.95); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+    }
+    .toast-anim {
+      animation: toastPop 2.4s ease-in-out forwards;
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-3">
+
+  <!-- =========================================
+       KHUNG CHÍNH CỦA TRÒ CHƠI
+       ========================================= -->
+  <div class="w-full max-w-6xl parchment-frame p-3 sm:p-4 relative">
+
+    <!-- Thông báo nổi (Toast) không dùng alert() -->
+    <div id="game-toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[70] bg-[#1b344d] text-[#f6ebd6] border-2 border-[#f0d58c] px-4 py-2 rounded-xl shadow-2xl text-xs sm:text-sm font-bold text-center max-w-md pointer-events-none">
+    </div>
+
+    <!-- 1. THANH TIÊU ĐỀ (HUD) -->
+    <header class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b-2 border-[#d4be96]">
+      <div class="flex flex-col">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">⚓</span>
+          <h1 id="hud-stage-name" class="font-serif-title font-bold text-sm sm:text-base text-[#1b344d]">
+            Chặng 1: Bến Nhà Rồng → Singapore
+          </h1>
+        </div>
+        <div class="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-[#5e351e]">
+          <span id="dot-stage-0" class="px-1.5 py-0.5 rounded bg-[#c89b3c] text-[#241508]">1. Singapore</span>
+          <span>→</span>
+          <span id="dot-stage-1" class="px-1.5 py-0.5 rounded bg-[#e6d3b1] text-[#6b4910]">2. Colombo</span>
+          <span>→</span>
+          <span id="dot-stage-2" class="px-1.5 py-0.5 rounded bg-[#e6d3b1] text-[#6b4910]">3. Marseille</span>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2">
+        <div class="bg-[#3b2012] text-[#f6ebd6] px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+          <span>🍽️ Đơn hàng:</span>
+          <span id="hud-orders-done" class="text-[#f0d58c] font-bold">0/2</span>
+        </div>
+
+        <div class="bg-[#1b344d] text-[#f0d58c] px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1">
+          <span>⭐ Điểm:</span>
+          <span id="hud-score">0</span>
+        </div>
+
+        <button onclick="VocabularyBook.open()" class="btn-nautical-secondary px-2.5 py-1 text-xs flex items-center gap-1" title="Mở sổ tay từ vựng tiếng Pháp">
+          <span>📓</span>
+          <span id="hud-words-count">0/12</span>
+        </button>
+
+        <button onclick="Controls.toggleDpad()" class="btn-nautical-secondary px-2.5 py-1 text-xs" title="Bật/Tắt phím ảo">
+          🎮 Phím ảo
+        </button>
+
+        <button onclick="SoundEngine.toggle()" class="btn-nautical-secondary px-2.5 py-1 text-xs" title="Bật/Tắt âm thanh">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. BỐ CỤC 2 CỘT TRỰC QUAN -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+
+      <!-- CỘT TRÁI: CĂN BẾP 2D + ĐIỀU KHIỂN -->
+      <div class="lg:col-span-8 flex flex-col">
+        <div class="relative w-full">
+          <canvas id="kitchen-canvas" width="800" height="500"></canvas>
+        </div>
+
+        <!-- Thanh gợi ý phím tắt -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-[11px] sm:text-xs text-[#5e351e] font-medium px-1">
+          <div>
+            💡 <strong>Di chuyển:</strong> <kbd class="px-1 py-0.5 bg-[#e6d3b1] border border-[#b38327] rounded">WASD</kbd> / <kbd class="px-1 py-0.5 bg-[#e6d3b1] border border-[#b38327] rounded">↑↓←→</kbd> hoặc <strong>Chạm/Click</strong> vào sàn & trạm.
+          </div>
+          <div>
+            <strong>Tương tác:</strong> <kbd class="px-1 py-0.5 bg-[#e6d3b1] border border-[#b38327] rounded">E</kbd> / <kbd class="px-1 py-0.5 bg-[#e6d3b1] border border-[#b38327] rounded">Space</kbd>
+          </div>
+        </div>
+
+        <!-- Bộ phím D-Pad ảo & nút Tương tác -->
+        <div id="virtual-controls" class="mt-2.5 pt-2.5 border-t border-[#d4be96] flex items-center justify-between px-2">
+          <div class="grid grid-cols-3 gap-1 w-[140px]">
+            <div></div>
+            <button class="dpad-btn" data-dir="up" aria-label="Đi lên">▲</button>
+            <div></div>
+            <button class="dpad-btn" data-dir="left" aria-label="Đi trái">◀</button>
+            <button class="dpad-btn" data-dir="down" aria-label="Đi xuống">▼</button>
+            <button class="dpad-btn" data-dir="right" aria-label="Đi phải">▶</button>
+          </div>
+
+          <div class="flex flex-col items-end gap-1">
+            <button id="btn-interact-virtual" onclick="KitchenWorld.tryInteract()" class="btn-nautical px-4 py-2.5 text-xs sm:text-sm flex items-center gap-2 opacity-60">
+              <span>✋</span>
+              <span id="virtual-interact-label">Đến gần trạm có dấu (!)</span>
+            </button>
+            <span class="text-[11px] text-[#5e351e]">Hoặc chạm trực tiếp vào trạm trên bản đồ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: PHIẾU GỌI MÓN & CHECKLIST CHUỖI NHIỆM VỤ -->
+      <aside class="lg:col-span-4 order-paper p-3.5 flex flex-col gap-3">
+        <!-- Phần đầu: NPC Bồi Bàn & Món yêu cầu -->
+        <div class="flex items-start gap-2.5 pb-2.5 border-b border-[#e6d3b1]">
+          <div class="w-12 h-12 rounded-full bg-[#1b344d] border-2 border-[#c89b3c] flex items-center justify-center text-2xl shrink-0 shadow">
+            🤵
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-[11px] uppercase tracking-wider font-bold text-[#7c5124]">
+              NPC Bồi Bàn yêu cầu:
+            </div>
+            <div id="panel-dish-name" class="font-serif-title font-bold text-base text-[#1b344d] leading-tight mt-0.5">
+              Đang chờ đơn hàng...
+            </div>
+            <div id="panel-dish-fr" class="text-xs italic text-[#5e351e]">
+              —
+            </div>
+          </div>
+          <div id="panel-dish-icon" class="text-3xl shrink-0">🍲</div>
+        </div>
+
+        <!-- Danh sách 3 nguyên liệu cần dùng -->
+        <div>
+          <div class="text-xs font-bold text-[#3b2012] mb-1.5 flex items-center justify-between">
+            <span>🧺 Nguyên liệu cần dùng:</span>
+            <span id="panel-ing-status" class="text-[11px] text-[#7c5124]">0/3</span>
+          </div>
+          <div id="panel-ingredients" class="grid grid-cols-3 gap-1.5">
+            <!-- Render bằng JS -->
+          </div>
+        </div>
+
+        <!-- Checklist 5 bước chuỗi nhiệm vụ -->
+        <div>
+          <div class="text-xs font-bold text-[#3b2012] mb-1.5">📋 Chuỗi nhiệm vụ hiện tại:</div>
+          <ul id="panel-checklist" class="space-y-1.5 text-xs">
+            <!-- Render bằng JS -->
+          </ul>
+        </div>
+
+        <!-- Vật phẩm đang cầm trên tay Anh Văn Ba -->
+        <div class="mt-auto pt-2.5 border-t border-[#e6d3b1]">
+          <div class="text-[11px] font-bold text-[#7c5124] uppercase tracking-wider mb-1">
+            ✋ Trên tay Anh Văn Ba:
+          </div>
+          <div id="panel-carrying" class="bg-[#f6ebd6] border border-[#c89b3c] rounded-lg px-3 py-2 flex items-center gap-2 text-xs font-bold text-[#1b344d]">
+            <span id="panel-carry-icon" class="text-lg">👐</span>
+            <span id="panel-carry-text">Tay không (Sẵn sàng sơ chế)</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- =========================================
+         OVERLAY 1: MÀN HÌNH MỞ ĐẦU (INTRO + SVG TÀU)
+         ========================================= -->
+    <div id="overlay-intro" class="fixed inset-0 bg-[#0b1623]/90 backdrop-blur-sm z-40 flex items-center justify-center p-3">
+      <div class="parchment-frame max-w-2xl w-full p-5 sm:p-6 text-center max-h-[94vh] overflow-y-auto">
+        <p class="uppercase tracking-widest text-xs font-bold text-[#7c5124] mb-1">
+          Ngày 5 tháng 6 năm 1911 • Bến Nhà Rồng
+        </p>
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-extrabold text-[#1b344d] mb-1">
+          Hành Trình Năm 1911
+        </h2>
+        <p class="font-serif-title italic text-sm sm:text-base text-[#5e351e] mb-3">
+          Anh Văn Ba Trên Tàu Đô Đốc Latouche-Tréville
+        </p>
+
+        <!-- Minh họa SVG Tàu Đô Đốc Latouche-Tréville vượt sóng -->
+        <div class="w-full max-w-md mx-auto mb-4 rounded-xl overflow-hidden border-2 border-[#5e351e] shadow-md bg-gradient-to-b from-[#8ecae6] via-[#bde0fe] to-[#1b4965]">
+          <svg viewBox="0 0 400 155" class="w-full h-auto block">
+            <!-- Mặt trời -->
+            <circle cx="335" cy="36" r="18" fill="#ffd166" opacity="0.9" />
+            <!-- Mây -->
+            <g fill="#ffffff" opacity="0.85">
+              <circle cx="75" cy="32" r="10"/><circle cx="88" cy="29" r="13"/><circle cx="102" cy="33" r="9"/>
+              <circle cx="220" cy="26" r="8"/><circle cx="232" cy="24" r="11"/><circle cx="244" cy="27" r="8"/>
+            </g>
+            <!-- Con tàu lắc lư nhẹ -->
+            <g class="ship-bob">
+              <!-- Khói ống khói -->
+              <circle cx="188" cy="30" r="7" fill="#e2e8f0" opacity="0.8"/>
+              <circle cx="176" cy="22" r="9" fill="#cbd5e1" opacity="0.65"/>
+              <circle cx="162" cy="17" r="11" fill="#cbd5e1" opacity="0.45"/>
+              <!-- 2 Ống khói tàu viễn dương -->
+              <rect x="182" y="40" width="14" height="32" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+              <rect x="182" y="47" width="14" height="7" fill="#d97706"/>
+              <rect x="212" y="44" width="13" height="28" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+              <rect x="212" y="50" width="13" height="6" fill="#d97706"/>
+              <!-- Cột buồm & cờ -->
+              <line x1="138" y1="36" x2="138" y2="85" stroke="#5e351e" stroke-width="2.5"/>
+              <line x1="264" y1="40" x2="264" y2="85" stroke="#5e351e" stroke-width="2.5"/>
+              <!-- Khoang trên màu trắng -->
+              <rect x="135" y="70" width="128" height="22" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+              <!-- Cửa sổ tròn khoang trên -->
+              <circle cx="152" cy="81" r="3" fill="#1b344d"/><circle cx="168" cy="81" r="3" fill="#1b344d"/>
+              <circle cx="184" cy="81" r="3" fill="#1b344d"/><circle cx="200" cy="81" r="3" fill="#1b344d"/>
+              <circle cx="216" cy="81" r="3" fill="#1b344d"/><circle cx="232" cy="81" r="3" fill="#1b344d"/>
+              <circle cx="248" cy="81" r="3" fill="#1b344d"/>
+              <!-- Thân tàu -->
+              <path d="M92 92 L306 92 L292 122 L112 122 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+              <path d="M104 110 L298 110 L292 122 L112 122 Z" fill="#991b1b"/>
+              <text x="198" y="105" text-anchor="middle" fill="#f0d58c" font-size="7.5" font-weight="bold" font-family="serif">AMIRAL LATOUCHE-TRÉVILLE</text>
+            </g>
+            <!-- Sóng biển phía trước -->
+            <path d="M0 120 Q40 110 80 120 T160 120 T240 120 T320 120 T400 120 L400 155 L0 155 Z" fill="#1b4965"/>
+            <path d="M0 132 Q50 123 100 132 T200 132 T300 132 T400 132 L400 155 L0 155 Z" fill="#0d2b45" opacity="0.85"/>
+          </svg>
+        </div>
+
+        <p class="text-xs sm:text-sm text-[#2a1d14] leading-relaxed mb-3.5">
+          Người thanh niên <strong>Nguyễn Tất Thành</strong> (tên gọi <strong>anh Văn Ba</strong>) làm phụ bếp trên tàu viễn dương Pháp để tìm đường cứu nước. Hãy giúp anh hoàn thành các đơn hàng phụ bếp theo đúng quy trình và tranh thủ học tiếng Pháp cuối ngày!
+        </p>
+
+        <div class="bg-[#fff9ec] border-2 border-[#d4be96] rounded-xl p-3 text-left text-xs space-y-1.5 mb-4">
+          <div class="font-bold text-[#1b344d]">🧭 Quy trình nấu ăn & học tập theo chuỗi:</div>
+          <p>1. Xem món <strong>NPC Bồi Bàn</strong> yêu cầu → tới <strong>Bàn Sơ Chế</strong> chọn đúng 3 nguyên liệu và <strong>cắt theo đường nét đứt</strong>.</p>
+          <p>2. Tới <strong>Lò Than</strong> nhóm bếp (cào tro / xếp mồi / xúc than / bơm ống bễ), sau đó giữ lửa đúng vùng nhiệt món ăn, khuấy đảo & nêm gia vị.</p>
+          <p>3. Mang nồi nóng tới <strong>Bàn Khay Đựng</strong> chọn đúng bát đĩa, xếp đồ ăn & dao nĩa theo quy tắc bàn ăn Pháp, đậy lồng bàn và giữ thăng bằng khay trong sóng biển!</p>
+          <p>4. Xong hết đơn mỗi chặng → tới <strong>Bàn Học Đèn Dầu</strong> thắp & chỉnh bấc đèn, ghép từ vựng viết lên sổ tay, luyện ghép chữ và đối thoại tiếng Pháp.</p>
+        </div>
+
+        <button onclick="Game.startGame()" class="btn-nautical px-8 py-3 text-base w-full sm:w-auto">
+          ⛵ Bắt Đầu Hành Trình
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================
+         OVERLAY 2: CỬA SỔ MINI-GAME & HỌC TẬP
+         ========================================= -->
+    <div id="overlay-minigame" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-2 sm:p-3">
+      <div class="parchment-frame max-w-2xl w-full p-4 sm:p-5 relative max-h-[95vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b-2 border-[#d4be96] pb-2 mb-3">
+          <h3 id="mg-title" class="font-serif-title text-base sm:text-lg font-bold text-[#1b344d]">
+            Nhiệm vụ phụ bếp
+          </h3>
+          <button onclick="MiniGameManager.close()" class="btn-nautical-secondary px-2.5 py-1 text-xs">
+            ✕ Đóng
+          </button>
+        </div>
+        <p id="mg-desc" class="text-xs sm:text-sm text-[#5e351e] mb-3"></p>
+        <div id="mg-content" class="relative w-full min-h-[250px] flex flex-col items-center justify-center">
+          <!-- Nội dung mini-game render tại đây -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================
+         OVERLAY 2B: SỔ TAY TỪ VỰNG ANH VĂN BA
+         ========================================= -->
+    <div id="overlay-vocab-book" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[55] hidden items-center justify-center p-3">
+      <div class="parchment-frame max-w-xl w-full p-4 sm:p-5 relative max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b-2 border-[#d4be96] pb-2 mb-3">
+          <h3 class="font-serif-title text-lg font-bold text-[#1b344d]">
+            📓 Sổ Tay Từ Vựng Của Anh Văn Ba
+          </h3>
+          <button onclick="VocabularyBook.close()" class="btn-nautical-secondary px-2.5 py-1 text-xs">
+            ✕ Đóng
+          </button>
+        </div>
+        <p class="text-xs text-[#5e351e] mb-3 italic">
+          “Anh Văn Ba thường viết mười từ mới lên cánh tay và vào sổ tay, vừa phụ bếp vừa nhẩm đọc mỗi đêm dưới ánh đèn dầu.”
+        </p>
+        <div id="vocab-book-list" class="space-y-2.5">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================
+         OVERLAY 3: CHUYỂN CHẶNG / CẬP CẢNG MARSEILLE
+         ========================================= -->
+    <div id="overlay-stage-clear" class="fixed inset-0 bg-[#0b1623]/88 backdrop-blur-sm z-50 hidden items-center justify-center p-3">
+      <div class="parchment-frame max-w-xl w-full p-6 text-center max-h-[92vh] overflow-y-auto">
+        <div id="sc-icon" class="text-5xl mb-2">⚓</div>
+        <p id="sc-subtitle" class="uppercase tracking-widest text-xs font-bold text-[#7c5124] mb-1"></p>
+        <h2 id="sc-title" class="font-serif-title text-2xl sm:text-3xl font-extrabold text-[#1b344d] mb-3"></h2>
+        <p id="sc-desc" class="text-sm text-[#2a1d14] leading-relaxed mb-5"></p>
+
+        <div id="sc-stats" class="hidden grid-cols-3 gap-2 sm:gap-3 mb-5">
+          <div class="bg-[#fff9ec] border-2 border-[#c89b3c] rounded-xl p-3">
+            <div id="stat-total-orders" class="text-xl sm:text-2xl font-extrabold text-[#1b344d]">8</div>
+            <div class="text-xs text-[#5e351e] font-semibold">Đơn hàng xong</div>
+          </div>
+          <div class="bg-[#fff9ec] border-2 border-[#c89b3c] rounded-xl p-3">
+            <div id="stat-total-words" class="text-xl sm:text-2xl font-extrabold text-[#1b344d]">3/3</div>
+            <div class="text-xs text-[#5e351e] font-semibold">Từ tiếng Pháp</div>
+          </div>
+          <div class="bg-[#fff9ec] border-2 border-[#c89b3c] rounded-xl p-3">
+            <div id="stat-total-score" class="text-xl sm:text-2xl font-extrabold text-[#b38327]">0</div>
+            <div class="text-xs text-[#5e351e] font-semibold">Tổng Điểm</div>
+          </div>
+        </div>
+
+        <div id="sc-quote" class="hidden bg-[#1b344d] text-[#f6ebd6] rounded-xl p-4 mb-5 text-xs sm:text-sm italic leading-relaxed">
+          “Tôi muốn đi ra nước ngoài, xem nước Pháp và các nước khác. Sau khi xem xét họ làm như thế nào, tôi sẽ trở về giúp đồng bào chúng ta.”
+          <div class="not-italic font-bold text-[#f0d58c] mt-1 text-right">— Chủ tịch Hồ Chí Minh —</div>
+        </div>
+
+        <button id="sc-btn" onclick="Game.proceedNextStage()" class="btn-nautical px-8 py-3 text-base">
+          Tiếp tục hải trình ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MÃ NGUỒN JAVASCRIPT
+       ========================================= -->
+  <script>
+    /**
+     * =========================================================
+     * 1. BỘ TẠO ÂM THANH WEB AUDIO API (KHÔNG CẦN FILE NGOÀI)
+     * =========================================================
+     */
+    const SoundEngine = {
+      ctx: null,
+      enabled: true,
+      lastStepTime: 0,
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      toggle() {
+        this.enabled = !this.enabled;
+        document.getElementById('sound-icon').textContent = this.enabled ? '🔊' : '🔇';
+        if (this.enabled) this.playClick();
+      },
+
+      playTone(freq, type = 'sine', duration = 0.12, volume = 0.1) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+        gain.gain.setValueAtTime(volume, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + duration);
+      },
+
+      playClick() { this.playTone(520, 'triangle', 0.06, 0.08); },
+
+      playFootstep() {
+        const now = performance.now();
+        if (now - this.lastStepTime < 260) return;
+        this.lastStepTime = now;
+        this.playTone(115 + Math.random() * 25, 'triangle', 0.045, 0.05);
+      },
+
+      // Tiếng chọn đúng nguyên liệu ("ting")
+      playSelectRight() {
+        this.playTone(740, 'sine', 0.09, 0.1);
+        setTimeout(() => this.playTone(987, 'sine', 0.12, 0.09), 60);
+      },
+
+      // Tiếng chọn sai
+      playError() {
+        this.playTone(180, 'sawtooth', 0.16, 0.08);
+      },
+
+      // Tiếng dao cắt "xoẹt" sắc gọn
+      playSlice() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(920, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(220, this.ctx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.09, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.09);
+      },
+
+      // Tiếng xúc than / quạt lửa
+      playCoal() {
+        this.playTone(145 + Math.random() * 35, 'sawtooth', 0.1, 0.07);
+      },
+
+      // Tiếng đánh lửa / tia lửa nhóm bếp
+      playSpark() {
+        this.playTone(980, 'triangle', 0.05, 0.07);
+        setTimeout(() => this.playTone(1320, 'sine', 0.07, 0.06), 45);
+      },
+
+      // Tiếng bơm ống bễ thổi gió
+      playBellows() {
+        this.playTone(190, 'sine', 0.14, 0.07);
+        setTimeout(() => this.playTone(250, 'triangle', 0.12, 0.06), 40);
+      },
+
+      // Tiếng khuấy nồi / lật chảo
+      playStir() {
+        this.playTone(340, 'sine', 0.08, 0.07);
+        setTimeout(() => this.playTone(460, 'triangle', 0.09, 0.06), 55);
+      },
+
+      // Tiếng đặt khay đồng
+      playTray() {
+        this.playTone(440, 'triangle', 0.1, 0.1);
+        setTimeout(() => this.playTone(660, 'sine', 0.14, 0.09), 70);
+      },
+
+      // Tiếng đậy lồng bàn kim loại
+      playCloche() {
+        this.playTone(587.33, 'sine', 0.18, 0.1);
+        setTimeout(() => this.playTone(880, 'sine', 0.22, 0.08), 55);
+      },
+
+      // Tiếng ghép cặp từ đúng
+      playMatch() {
+        this.playTone(523.25, 'sine', 0.09, 0.09);
+        setTimeout(() => this.playTone(783.99, 'sine', 0.14, 0.09), 65);
+      },
+
+      // Đọc phát âm tiếng Pháp qua Web Speech API (an toàn khi không có TTS)
+      speakFrench(text) {
+        this.playClick();
+        if (!this.enabled) return;
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'fr-FR';
+            utter.rate = 0.85;
+            utter.volume = 0.9;
+            window.speechSynthesis.speak(utter);
+          }
+        } catch (err) {
+          // Bỏ qua nếu trình duyệt chặn SpeechSynthesis
+        }
+      },
+
+      // Tiếng chuông tàu báo hoàn thành đơn
+      playBell() {
+        if (!this.enabled) return;
+        this.init();
+        [659.25, 880, 1046.5].forEach((freq, idx) => {
+          setTimeout(() => this.playTone(freq, 'sine', 0.28, 0.11), idx * 80);
+        });
+      },
+
+      // Nhạc chào mừng hoàn thành chặng / chiến thắng
+      playVictory() {
+        if (!this.enabled) return;
+        this.init();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          setTimeout(() => this.playTone(freq, 'triangle', 0.34, 0.12), idx * 110);
+        });
+      }
+    };
+
+    /**
+     * =========================================================
+     * 2. DỮ LIỆU NGUYÊN LIỆU, 5 MÓN ĂN PHÁP & 3 CHẶNG HẢI TRÌNH
+     * =========================================================
+     */
+    const INGREDIENTS = {
+      potato:  { id: 'potato',  name: 'Khoai tây',   emoji: '🥔', cuts: 2 },
+      carrot:  { id: 'carrot',  name: 'Cà rốt',      emoji: '🥕', cuts: 3 },
+      onion:   { id: 'onion',   name: 'Hành tây',    emoji: '🧅', cuts: 2 },
+      beef:    { id: 'beef',    name: 'Thịt bò',     emoji: '🥩', cuts: 3 },
+      fish:    { id: 'fish',    name: 'Cá biển',     emoji: '🐟', cuts: 2 },
+      tomato:  { id: 'tomato',  name: 'Cà chua',     emoji: '🍅', cuts: 2 },
+      lettuce: { id: 'lettuce', name: 'Rau xà lách', emoji: '🥬', cuts: 2 },
+      bread:   { id: 'bread',   name: 'Bánh mì',     emoji: '🥖', cuts: 3 }
+    };
+
+    const RECIPES = [
+      {
+        id: 'soup_potato',
+        name: 'Súp Khoai Tây Pháp',
+        frName: 'Potage Parmentier',
+        icon: '🥣',
+        ingredients: ['potato', 'onion', 'carrot'],
+        cookProfile: {
+          minTemp: 34, maxTemp: 62,
+          tempLabel: 'Lửa riu riu (34°–62°)',
+          requiredCoal: 2,
+          actionBtn: '🥄 Khuấy đều nồi súp',
+          actionAlert: 'Nồi súp sắp sánh đặc đáy nồi! Khuấy đều ngay!',
+          seasoning: { id: 'salt_pepper', name: 'Muối & Tiêu trắng', emoji: '🧂' },
+          decoys: [
+            { id: 'sugar', name: 'Đường thắng', emoji: '🍯' },
+            { id: 'chili', name: 'Ớt bột cay', emoji: '🌶️' }
+          ]
+        },
+        trayProfile: {
+          vesselId: 'bowl',
+          leftItemId: 'napkin',
+          rightItemId: 'spoon',
+          sideItemId: 'bread_butter',
+          garnishId: 'parsley',
+          forbiddenId: 'chili_powder',
+          waiterNote: 'Bát súp sâu lòng, thìa bên phải, bánh mì bơ kèm theo & rắc ngò tây (KHÔNG rắc ớt!).'
+        }
+      },
+      {
+        id: 'beef_stew',
+        name: 'Bò Hầm Rau Củ',
+        frName: 'Boeuf Bourguignon',
+        icon: '🍲',
+        ingredients: ['beef', 'carrot', 'potato'],
+        cookProfile: {
+          minTemp: 42, maxTemp: 68,
+          tempLabel: 'Lửa vừa ổn định (42°–68°)',
+          requiredCoal: 3,
+          actionBtn: '🥘 Đảo thịt & Ủ vung',
+          actionAlert: 'Thịt bò đang sôi mạnh! Đảo đều để thấm sốt!',
+          seasoning: { id: 'bay_leaf', name: 'Lá nguyệt quế', emoji: '🌿' },
+          decoys: [
+            { id: 'sugar', name: 'Đường thắng', emoji: '🍯' },
+            { id: 'lemon', name: 'Chanh tươi', emoji: '🍋' }
+          ]
+        },
+        trayProfile: {
+          vesselId: 'oval_plate',
+          leftItemId: 'fork',
+          rightItemId: 'knife',
+          sideItemId: 'bread_butter',
+          garnishId: 'parsley',
+          forbiddenId: 'sugar_syrup',
+          waiterNote: 'Đĩa bầu dục, nĩa bên trái - dao bên phải, bánh mì nóng & ngò tây trang trí!'
+        }
+      },
+      {
+        id: 'pan_fish',
+        name: 'Cá Biển Áp Chảo',
+        frName: 'Poisson Poêlé',
+        icon: '🐟',
+        ingredients: ['fish', 'tomato', 'onion'],
+        cookProfile: {
+          minTemp: 54, maxTemp: 80,
+          tempLabel: 'Lửa lớn áp chảo (54°–80°)',
+          requiredCoal: 3,
+          actionBtn: '🍳 Lật mặt cá trên chảo',
+          actionAlert: 'Mặt cá đã vàng giòn! Nhấn lật mặt cá kẻo cháy!',
+          seasoning: { id: 'dill_lemon', name: 'Thì là & Chanh', emoji: '🍋' },
+          decoys: [
+            { id: 'chili', name: 'Ớt bột cay', emoji: '🌶️' },
+            { id: 'cheese', name: 'Phô mai bào', emoji: '🧀' }
+          ]
+        },
+        trayProfile: {
+          vesselId: 'oval_plate',
+          leftItemId: 'fork',
+          rightItemId: 'knife',
+          sideItemId: 'lemon_wedge',
+          garnishId: 'dill',
+          forbiddenId: 'chili_powder',
+          waiterNote: 'Đĩa bầu dục, nĩa trái - dao phải, thêm lát chanh vàng & thì là tươi (không rắc ớt)!'
+        }
+      },
+      {
+        id: 'soup_tomato',
+        name: 'Súp Cà Chua Hàng Hải',
+        frName: 'Soupe à la Tomate',
+        icon: '🍅',
+        ingredients: ['tomato', 'onion', 'bread'],
+        cookProfile: {
+          minTemp: 38, maxTemp: 66,
+          tempLabel: 'Lửa vừa (38°–66°)',
+          requiredCoal: 2,
+          actionBtn: '🥄 Hớt bọt & Khuấy súp',
+          actionAlert: 'Súp cà chua sôi bùng! Hớt bọt & khuấy đều tay!',
+          seasoning: { id: 'garlic_thyme', name: 'Tỏi & Húng tây', emoji: '🧄' },
+          decoys: [
+            { id: 'sugar', name: 'Đường thắng', emoji: '🍯' },
+            { id: 'lemon', name: 'Chanh tươi', emoji: '🍋' }
+          ]
+        },
+        trayProfile: {
+          vesselId: 'bowl',
+          leftItemId: 'napkin',
+          rightItemId: 'spoon',
+          sideItemId: 'bread_butter',
+          garnishId: 'cheese',
+          forbiddenId: 'chili_powder',
+          waiterNote: 'Bát súp sâu lòng, thìa súp bên phải, bánh mì nướng & rắc phô mai bào!'
+        }
+      },
+      {
+        id: 'board_salad',
+        name: 'Salad Bếp Tàu',
+        frName: 'Salade du Bord',
+        icon: '🥗',
+        ingredients: ['lettuce', 'tomato', 'fish'],
+        cookProfile: {
+          minTemp: 28, maxTemp: 56,
+          tempLabel: 'Lửa dịu áp chảo cá & sốt (28°–56°)',
+          requiredCoal: 2,
+          actionBtn: '🥣 Đảo cá & Đánh sốt ấm',
+          actionAlert: 'Cần đánh đều sốt ấm và trở nhẹ cá trước khi trộn salad!',
+          seasoning: { id: 'olive_pepper', name: 'Dầu ô-liu & Tiêu', emoji: '🫒' },
+          decoys: [
+            { id: 'sugar', name: 'Đường thắng', emoji: '🍯' },
+            { id: 'bay_leaf', name: 'Lá nguyệt quế', emoji: '🌿' }
+          ]
+        },
+        trayProfile: {
+          vesselId: 'round_plate',
+          leftItemId: 'fork',
+          rightItemId: 'knife',
+          sideItemId: 'dressing_cup',
+          garnishId: 'parsley',
+          forbiddenId: 'sugar_syrup',
+          waiterNote: 'Đĩa tròn lớn, nĩa trái - dao phải, kèm chén sốt dầu giấm & rau thơm tươi!'
+        }
+      }
+    ];
+
+    const TRAY_ITEMS_CATALOG = {
+      // Lớp lót
+      linen_mat:    { id: 'linen_mat',    slot: 'mat',           name: 'Khăn lót vải lanh',  emoji: '🧻', desc: 'Lót sạch sẽ' },
+      rubber_mat:   { id: 'rubber_mat',   slot: 'mat',           name: 'Đệm chống trượt',    emoji: '🟫', desc: 'Chống trượt sóng' },
+      // Bát đĩa
+      bowl:         { id: 'bowl',         slot: 'dish',          name: 'Bát súp sâu lòng',   emoji: '🥣', desc: 'Dành cho súp' },
+      oval_plate:   { id: 'oval_plate',   slot: 'dish',          name: 'Đĩa bầu dục sứ',     emoji: '🍽️', desc: 'Bò hầm / Cá' },
+      round_plate:  { id: 'round_plate',  slot: 'dish',          name: 'Đĩa salad tròn',     emoji: '🥗', desc: 'Dành cho salad' },
+      // Dụng cụ trái
+      fork:         { id: 'fork',         slot: 'cutlery_left',  name: 'Nĩa bạc (Bên trái)', emoji: '🍴', desc: 'Đặt bên trái' },
+      napkin:       { id: 'napkin',       slot: 'cutlery_left',  name: 'Khăn ăn gấp nếp',    emoji: '🏳️', desc: 'Đặt bên trái' },
+      // Dụng cụ phải
+      spoon:        { id: 'spoon',        slot: 'cutlery_right', name: 'Thìa súp (Bên phải)',emoji: '🥄', desc: 'Đặt bên phải' },
+      knife:        { id: 'knife',        slot: 'cutlery_right', name: 'Dao ăn (Bên phải)',  emoji: '🔪', desc: 'Đặt bên phải' },
+      // Món ăn kèm
+      bread_butter: { id: 'bread_butter', slot: 'side',          name: 'Bánh mì bơ lát',     emoji: '🥖', desc: 'Món kèm' },
+      lemon_wedge:  { id: 'lemon_wedge',  slot: 'side',          name: 'Lát chanh vàng',     emoji: '🍋', desc: 'Ăn kèm cá' },
+      dressing_cup: { id: 'dressing_cup', slot: 'side',          name: 'Chén sốt dầu giấm',  emoji: '🥣', desc: 'Sốt salad' },
+      // Trang trí (rắc lên đĩa)
+      parsley:      { id: 'parsley',      slot: 'garnish',       name: 'Ngò tây tươi',       emoji: '🌿', desc: 'Trang trí' },
+      dill:         { id: 'dill',         slot: 'garnish',       name: 'Lá thì là thơm',     emoji: '🌱', desc: 'Hợp món cá' },
+      cheese:       { id: 'cheese',       slot: 'garnish',       name: 'Phô mai bào',        emoji: '🧀', desc: 'Rắc mặt súp' },
+      // Vật gây nhiễu
+      chili_powder: { id: 'chili_powder', slot: 'garnish',       name: 'Ớt bột cay',         emoji: '🌶️', desc: 'Gia vị cay' },
+      sugar_syrup:  { id: 'sugar_syrup',  slot: 'garnish',       name: 'Siro đường ngọt',    emoji: '🍯', desc: 'Đồ ngọt' }
+    };
+
+    const TOTAL_VOCAB_COUNT = 12;
+
+    const STAGES = [
+      {
+        id: 1,
+        name: 'Chặng 1: Bến Nhà Rồng → Singapore',
+        shortDest: 'Singapore',
+        ordersTarget: 2,
+        wavePower: 1.0,
+        cookSec: 5.5,
+        windEventCount: 0,
+        vocab: [
+          { id: 'pain',    fr: 'Le pain',    article: 'Le ', word: 'PAIN',    ipa: '/lə pɛ̃/',     vi: 'Bánh mì' },
+          { id: 'cuisine', fr: 'La cuisine', article: 'La ', word: 'CUISINE', ipa: '/la kɥizin/', vi: 'Nhà bếp' },
+          { id: 'feu',     fr: 'Le feu',     article: 'Le ', word: 'FEU',     ipa: '/lə fø/',     vi: 'Ngọn lửa' },
+          { id: 'couteau', fr: 'Le couteau', article: 'Le ', word: 'COUTEAU', ipa: '/lə kuto/',   vi: 'Con dao' }
+        ],
+        wordBuildIds: ['pain', 'feu'],
+        studyDialogue: {
+          speaker: '👨‍🍳 Bếp trưởng người Pháp',
+          frLine: '“Văn Ba! Passe-moi le couteau et surveille le feu!”',
+          question: 'Bếp trưởng đang nhờ anh Văn Ba làm gì?',
+          options: [
+            'Đưa con dao và trông ngọn lửa bếp',
+            'Mang bánh mì ra ngoài boong tàu',
+            'Rửa sạch toàn bộ nhà bếp ngay',
+            'Lấy nước uống cho thủy thủ đoàn'
+          ],
+          correctIndex: 0,
+          fact: 'Trên tàu, công việc phụ bếp bắt đầu từ 4 giờ sáng đến 9 giờ tối. Dù rất mệt, anh Văn Ba luôn tranh thủ hỏi các thủy thủ Pháp cách đọc từng đồ vật quanh mình.'
+        }
+      },
+      {
+        id: 2,
+        name: 'Chặng 2: Singapore → Colombo',
+        shortDest: 'Colombo',
+        ordersTarget: 3,
+        wavePower: 1.35,
+        cookSec: 6.2,
+        windEventCount: 1,
+        vocab: [
+          { id: 'mer',     fr: 'La mer',     article: 'La ', word: 'MER',     ipa: '/la mɛʁ/',    vi: 'Biển cả' },
+          { id: 'navire',  fr: 'Le navire',  article: 'Le ', word: 'NAVIRE',  ipa: '/lə naviʁ/',  vi: 'Con tàu' },
+          { id: 'eau',     fr: "L'eau",      article: "L'",  word: 'EAU',     ipa: '/lo/',        vi: 'Nước' },
+          { id: 'travail', fr: 'Le travail', article: 'Le ', word: 'TRAVAIL', ipa: '/lə tʁavaj/', vi: 'Lao động' }
+        ],
+        wordBuildIds: ['mer', 'navire'],
+        studyDialogue: {
+          speaker: '⚓ Người thủy thủ Pháp trên boong',
+          frLine: '“Regarde la mer ! Le navire avance grâce au travail de tous.”',
+          question: 'Câu nói của người thủy thủ có nghĩa là gì?',
+          options: [
+            'Hãy nhìn biển cả! Con tàu tiến lên nhờ công lao động của mọi người.',
+            'Hôm nay biển lặng, chúng ta hãy uống nước và nghỉ ngơi.',
+            'Con tàu sắp cập cảng và mọi người sẽ rời đi.',
+            'Đừng ra ngoài boong tàu khi trời tối.'
+          ],
+          correctIndex: 0,
+          fact: 'Để nhớ từ vựng tiếng Pháp khi làm việc bận rộn, anh Văn Ba thường viết mười từ mới lên cánh tay của mình, vừa làm việc vừa nhẩm đọc cho đến khi thuộc lòng.'
+        }
+      },
+      {
+        id: 3,
+        name: 'Chặng 3: Colombo → Cảng Marseille',
+        shortDest: 'Marseille',
+        ordersTarget: 3,
+        wavePower: 1.7,
+        cookSec: 6.8,
+        windEventCount: 2,
+        vocab: [
+          { id: 'liberte', fr: 'La liberté', article: 'La ', word: 'LIBERTÉ', ipa: '/la libɛʁte/', vi: 'Tự do' },
+          { id: 'egalite', fr: "L'égalité",  article: "L'",  word: 'ÉGALITÉ', ipa: '/leɡalite/',   vi: 'Bình đẳng' },
+          { id: 'port',    fr: 'Le port',    article: 'Le ', word: 'PORT',    ipa: '/lə pɔʁ/',     vi: 'Bến cảng' },
+          { id: 'espoir',  fr: "L'espoir",   article: "L'",  word: 'ESPOIR',  ipa: '/lɛspwaʁ/',    vi: 'Hy vọng' }
+        ],
+        wordBuildIds: ['liberte', 'port'],
+        studyDialogue: {
+          speaker: '🇫🇷 Người bạn mới tại cảng Marseille',
+          frLine: '“Bienvenue au port ! La liberté et l\'égalité sont notre espoir !”',
+          question: 'Người bạn ở cảng Marseille đang nói điều gì?',
+          options: [
+            'Chào mừng đến bến cảng! Tự do và bình đẳng là niềm hy vọng của chúng ta!',
+            'Bến cảng đã đóng cửa, con tàu phải quay lại ngoài khơi!',
+            'Hãy mang thức ăn lên phòng chỉ huy ngay lập tức!',
+            'Lò than trên tàu cần thêm nhiều củi và nước.'
+          ],
+          correctIndex: 0,
+          fact: 'Ngày 6/7/1911, tàu Amiral Latouche-Tréville cập cảng Marseille. Đặt chân lên đất Pháp, Người càng thêm quyết tâm tìm hiểu những giá trị Tự do - Bình đẳng - Bác ái để tìm đường cứu nước.'
+        }
+      }
+    ];
+
+    /**
+     * =========================================================
+     * 3. TRẠNG THÁI TRÒ CHƠI & CHUỖI NHIỆM VỤ (GAME CONTROLLER)
+     * =========================================================
+     */
+    const Game = {
+      stageIdx: 0,
+      score: 0,
+      ordersDoneInStage: 0,
+      totalOrdersCompleted: 0,
+      wordsLearned: 0,
+      unlockedVocabIds: [],
+      isPaused: true,
+
+      // Chuỗi nhiệm vụ hiện tại:
+      // 0: Sơ chế (Bàn Sơ Chế)
+      // 1: Nấu ăn (Lò Than)
+      // 2: Xếp khay (Bàn Khay Đựng)
+      // 3: Giao món (NPC Bồi Bàn)
+      // 4: Học tiếng Pháp (Bàn Học Đèn Dầu - khi xong hết đơn của chặng)
+      orderStep: 0,
+      currentRecipe: null,
+      lastRecipeId: null,
+      ingredientsSelected: [], // Danh sách id nguyên liệu đã chọn đúng ở bước 1A
+      carrying: 'none', // 'none' | 'prepped' | 'cooked' | 'tray'
+      waiterMessage: '',
+      waiterMsgTimer: null,
+
+      showToast(text) {
+        const el = document.getElementById('game-toast');
+        el.textContent = text;
+        el.classList.remove('hidden', 'toast-anim');
+        void el.offsetWidth; // trigger reflow
+        el.classList.add('toast-anim');
+      },
+
+      startGame() {
+        SoundEngine.playClick();
+        document.getElementById('overlay-intro').classList.add('hidden');
+        this.stageIdx = 0;
+        this.score = 0;
+        this.totalOrdersCompleted = 0;
+        this.wordsLearned = 0;
+        this.unlockedVocabIds = [];
+        this.startStage();
+      },
+
+      startStage() {
+        this.ordersDoneInStage = 0;
+        this.carrying = 'none';
+        this.isPaused = false;
+        KitchenWorld.resetPlayerPosition();
+        this.assignRandomOrder();
+        this.updateUI();
+      },
+
+      assignRandomOrder() {
+        // Chọn ngẫu nhiên món khác món vừa làm
+        const pool = RECIPES.filter(r => r.id !== this.lastRecipeId);
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        this.currentRecipe = picked;
+        this.lastRecipeId = picked.id;
+        this.ingredientsSelected = [];
+        this.orderStep = 0;
+        this.carrying = 'none';
+        this.updateUI();
+        this.showToast(`🤵 Bồi bàn gọi món: ${picked.name} (${picked.frName})!`);
+      },
+
+      getTargetStationId() {
+        if (this.orderStep === 0) return 'prep';
+        if (this.orderStep === 1) return 'stove';
+        if (this.orderStep === 2) return 'tray';
+        if (this.orderStep === 3) return 'waiter';
+        if (this.orderStep === 4) return 'study';
+        return null;
+      },
+
+      onPrepFinished() {
+        this.carrying = 'prepped';
+        this.orderStep = 1;
+        this.score += 15;
+        SoundEngine.playBell();
+        this.updateUI();
+        this.showToast('✅ Sơ chế xong! Mang nguyên liệu sang Lò Than để nấu.');
+      },
+
+      onCookFinished(bonus = 0, label = '🔥 Món đã chín thơm lừng!') {
+        this.carrying = 'cooked';
+        this.orderStep = 2;
+        const pts = 20 + bonus;
+        this.score += pts;
+        SoundEngine.playBell();
+        this.updateUI();
+        this.showToast(`${label} (+${pts} điểm) Mang sang Bàn Khay Đựng để bày món.`);
+      },
+
+      onTrayFinished(bonus = 0, label = '🍽️ Đã xếp lên khay hoàn chỉnh!') {
+        this.carrying = 'tray';
+        this.orderStep = 3;
+        const pts = 15 + bonus;
+        this.score += pts;
+        SoundEngine.playTray();
+        this.updateUI();
+        this.showToast(`${label} (+${pts} điểm) Mang ra giao cho NPC Bồi Bàn.`);
+      },
+
+      unlockStageVocab(stage) {
+        stage.vocab.forEach(v => {
+          if (!this.unlockedVocabIds.includes(v.id)) {
+            this.unlockedVocabIds.push(v.id);
+          }
+        });
+        this.wordsLearned = this.unlockedVocabIds.length;
+        this.updateUI();
+      },
+
+      deliverToWaiter() {
+        if (this.orderStep !== 3 || this.carrying !== 'tray') {
+          SoundEngine.playError();
+          this.showToast('⚠️ Bạn chưa có khay món ăn hoàn chỉnh để giao cho Bồi bàn!');
+          return;
+        }
+
+        SoundEngine.playBell();
+        this.carrying = 'none';
+        this.ordersDoneInStage++;
+        this.totalOrdersCompleted++;
+        this.score += 35;
+
+        const praises = [
+          'Tuyệt vời, anh Ba! Hành khách rất hài lòng!',
+          'Món nóng hổi và thơm quá, cảm ơn anh Ba!',
+          'Xuất sắc! Bếp trưởng chắc chắn sẽ khen ngợi!'
+        ];
+        this.waiterMessage = praises[Math.floor(Math.random() * praises.length)];
+        this.showToast(`🤵 "${this.waiterMessage}" (+35 điểm)`);
+
+        clearTimeout(this.waiterMsgTimer);
+        this.waiterMsgTimer = setTimeout(() => { this.waiterMessage = ''; }, 3000);
+
+        const stage = STAGES[this.stageIdx];
+        if (this.ordersDoneInStage >= stage.ordersTarget) {
+          // Xong hết đơn hàng của chặng -> Mở khóa Bàn Học Đèn Dầu
+          this.orderStep = 4;
+          this.currentRecipe = null;
+          this.updateUI();
+          setTimeout(() => {
+            this.showToast('📖 Ca bếp đã xong! Hãy tới Bàn Học Đèn Dầu học tiếng Pháp.');
+          }, 1200);
+        } else {
+          // Sau 1 giây nhận đơn mới
+          this.orderStep = -1; // Đang chờ đơn mới
+          this.updateUI();
+          setTimeout(() => {
+            if (!this.isPaused) this.assignRandomOrder();
+          }, 1100);
+        }
+      },
+
+      updateUI() {
+        const stage = STAGES[this.stageIdx];
+        document.getElementById('hud-stage-name').textContent = stage.name;
+        document.getElementById('hud-orders-done').textContent = `${this.ordersDoneInStage}/${stage.ordersTarget}`;
+        document.getElementById('hud-score').textContent = this.score;
+        const wordsCountEl = document.getElementById('hud-words-count');
+        if (wordsCountEl) wordsCountEl.textContent = `${this.wordsLearned}/${TOTAL_VOCAB_COUNT}`;
+
+        // Cập nhật 3 chặng trên HUD
+        for (let i = 0; i < 3; i++) {
+          const dot = document.getElementById(`dot-stage-${i}`);
+          if (i < this.stageIdx) dot.className = 'px-1.5 py-0.5 rounded bg-green-700 text-white';
+          else if (i === this.stageIdx) dot.className = 'px-1.5 py-0.5 rounded bg-[#c89b3c] text-[#241508] font-bold';
+          else dot.className = 'px-1.5 py-0.5 rounded bg-[#e6d3b1] text-[#6b4910]';
+        }
+
+        // Cập nhật Phiếu Gọi Món bên phải
+        const dishNameEl = document.getElementById('panel-dish-name');
+        const dishFrEl = document.getElementById('panel-dish-fr');
+        const dishIconEl = document.getElementById('panel-dish-icon');
+        const ingContainer = document.getElementById('panel-ingredients');
+        const ingStatus = document.getElementById('panel-ing-status');
+
+        if (this.orderStep === 4) {
+          dishNameEl.textContent = 'Hoàn thành ca bếp!';
+          dishFrEl.textContent = 'Giờ tự học tiếng Pháp';
+          dishIconEl.textContent = '📖';
+          ingStatus.textContent = 'Xong';
+          ingContainer.innerHTML = `<div class="col-span-3 text-center text-xs text-green-700 font-semibold bg-green-50 border border-green-300 rounded-lg py-2">✨ Đã phục vụ đủ ${stage.ordersTarget} đơn hàng của chặng!</div>`;
+        } else if (this.currentRecipe) {
+          dishNameEl.textContent = this.currentRecipe.name;
+          dishFrEl.textContent = this.currentRecipe.frName;
+          dishIconEl.textContent = this.currentRecipe.icon;
+          ingStatus.textContent = `${this.ingredientsSelected.length}/3`;
+          ingContainer.innerHTML = this.currentRecipe.ingredients.map(id => {
+            const ing = INGREDIENTS[id];
+            const picked = this.ingredientsSelected.includes(id) || this.orderStep >= 1;
+            return `
+              <div class="flex flex-col items-center p-1.5 rounded-lg border text-center transition-all ${picked ? 'bg-green-100 border-green-500 text-green-900' : 'bg-[#fff9ec] border-[#d4be96] text-[#3b2012]'}">
+                <span class="text-lg leading-none">${ing.emoji}</span>
+                <span class="text-[10px] font-bold mt-1 leading-tight">${ing.name}</span>
+                ${picked ? '<span class="text-[10px] text-green-700 font-bold">✓</span>' : ''}
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Cập nhật Checklist 5 bước
+        const steps = [
+          { idx: 0, text: 'Bàn Sơ Chế: Chọn & Cắt nguyên liệu' },
+          { idx: 1, text: 'Lò Than: Nhóm lửa nấu chín món' },
+          { idx: 2, text: 'Bàn Khay Đựng: Xếp món lên khay' },
+          { idx: 3, text: 'NPC Bồi Bàn: Giao khay món ăn' },
+          { idx: 4, text: 'Bàn Học Đèn Dầu: Học tiếng Pháp' }
+        ];
+        const checklistEl = document.getElementById('panel-checklist');
+        checklistEl.innerHTML = steps.map(s => {
+          const isDone = (s.idx < this.orderStep) || (this.orderStep === 4 && s.idx < 4);
+          const isCurrent = (s.idx === this.orderStep);
+          let cls = 'bg-[#f6ebd6]/60 text-[#7c5124] border-transparent';
+          let badge = '○';
+          if (isDone) {
+            cls = 'bg-green-50 text-green-800 border-green-300 line-through opacity-80';
+            badge = '✅';
+          } else if (isCurrent) {
+            cls = 'bg-amber-100 text-[#1b344d] border-amber-500 font-bold shadow-xs';
+            badge = '👉';
+          }
+          return `<li class="px-2 py-1.5 rounded-lg border flex items-center gap-1.5 ${cls}"><span>${badge}</span><span>${s.text}</span></li>`;
+        }).join('');
+
+        // Cập nhật trạng thái vật phẩm trên tay
+        const carryIcon = document.getElementById('panel-carry-icon');
+        const carryText = document.getElementById('panel-carry-text');
+        if (this.carrying === 'none') {
+          carryIcon.textContent = '👐';
+          carryText.textContent = this.orderStep === 4 ? 'Tay không (Tới Bàn Học)' : 'Tay không (Tới Bàn Sơ Chế)';
+        } else if (this.carrying === 'prepped') {
+          carryIcon.textContent = '🥗';
+          carryText.textContent = 'Đĩa nguyên liệu đã cắt';
+        } else if (this.carrying === 'cooked') {
+          carryIcon.textContent = '🍲';
+          carryText.textContent = 'Nồi món nóng hổi bốc khói';
+        } else if (this.carrying === 'tray') {
+          carryIcon.textContent = '🍽️';
+          carryText.textContent = 'Khay phục vụ hoàn chỉnh';
+        }
+      },
+
+      showStageClear() {
+        this.isPaused = true;
+        const overlay = document.getElementById('overlay-stage-clear');
+        const statsBox = document.getElementById('sc-stats');
+        const quoteBox = document.getElementById('sc-quote');
+        const btn = document.getElementById('sc-btn');
+
+        if (this.stageIdx < STAGES.length - 1) {
+          SoundEngine.playBell();
+          document.getElementById('sc-icon').textContent = '⛵';
+          document.getElementById('sc-subtitle').textContent = `Hoàn thành ${STAGES[this.stageIdx].name}`;
+          document.getElementById('sc-title').textContent = `Cập cảng ${STAGES[this.stageIdx].shortDest}!`;
+          document.getElementById('sc-desc').textContent =
+            `Anh Văn Ba đã hoàn thành xuất sắc mọi đơn hàng phụ bếp và học thêm từ mới tiếng Pháp. Con tàu tiếp tục nhổ neo hướng về ${STAGES[this.stageIdx + 1].shortDest}!`;
+          statsBox.classList.add('hidden');
+          statsBox.classList.remove('grid');
+          quoteBox.classList.add('hidden');
+          btn.textContent = 'Tiếp tục hải trình ➡️';
+        } else {
+          SoundEngine.playVictory();
+          document.getElementById('sc-icon').textContent = '⚓🇫🇷🌟';
+          document.getElementById('sc-subtitle').textContent = 'Ngày 6 tháng 7 năm 1911 • Cảng Marseille, Pháp';
+          document.getElementById('sc-title').textContent = 'Hoàn Thành Chuyến Hải Trình!';
+          document.getElementById('sc-desc').textContent =
+            'Sau hơn một tháng vượt qua sóng gió đại dương và những ca làm việc phụ bếp vất vả, tàu Amiral Latouche-Tréville đã cập cảng Marseille. Hành trình tìm đường cứu nước chính thức mở ra trang mới!';
+          document.getElementById('stat-total-orders').textContent = this.totalOrdersCompleted;
+          document.getElementById('stat-total-words').textContent = `${this.wordsLearned}/${TOTAL_VOCAB_COUNT}`;
+          document.getElementById('stat-total-score').textContent = this.score;
+          statsBox.classList.remove('hidden');
+          statsBox.classList.add('grid');
+          quoteBox.classList.remove('hidden');
+          btn.textContent = '🔄 Chơi lại hành trình';
+        }
+
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      },
+
+      proceedNextStage() {
+        SoundEngine.playClick();
+        const overlay = document.getElementById('overlay-stage-clear');
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+
+        if (this.stageIdx < STAGES.length - 1) {
+          this.stageIdx++;
+          this.startStage();
+        } else {
+          this.stageIdx = 0;
+          this.score = 0;
+          this.totalOrdersCompleted = 0;
+          this.wordsLearned = 0;
+          this.unlockedVocabIds = [];
+          this.startStage();
+        }
+      }
+    };
+
+    /**
+     * =========================================================
+     * 3B. SỔ TAY TỪ VỰNG TIẾNG PHÁP CỦA ANH VĂN BA
+     * =========================================================
+     */
+    const VocabularyBook = {
+      wasPausedBeforeOpen: false,
+
+      open() {
+        SoundEngine.playClick();
+        this.wasPausedBeforeOpen = Game.isPaused;
+        Game.isPaused = true;
+
+        const list = document.getElementById('vocab-book-list');
+        list.innerHTML = STAGES.map(st => {
+          const itemsHtml = st.vocab.map(v => {
+            const unlocked = Game.unlockedVocabIds.includes(v.id);
+            if (!unlocked) {
+              return `
+                <div class="p-2.5 rounded-xl border border-dashed border-[#c89b3c]/60 bg-[#f6ebd6]/50 text-[#7c5124] flex items-center justify-between text-xs">
+                  <span>🔒 Chưa học từ này</span>
+                  <span class="opacity-70">Chặng ${st.id}</span>
+                </div>
+              `;
+            }
+            return `
+              <div class="p-2.5 rounded-xl border border-[#c89b3c] bg-[#fffdf7] flex items-center justify-between gap-2 shadow-xs">
+                <div>
+                  <div class="font-bold text-sm text-[#1b344d]">${v.fr} <span class="text-xs font-normal text-[#7c5124]">${v.ipa}</span></div>
+                  <div class="text-xs font-semibold text-[#5e351e]">Nghĩa: ${v.vi}</div>
+                </div>
+                <button data-speak-word="${v.fr.replace(/"/g, '&quot;')}" class="btn-vocab-speak btn-nautical-secondary px-2.5 py-1 text-xs shrink-0">
+                  🔊 Đọc
+                </button>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="bg-[#fff9ec] border-2 border-[#d4be96] rounded-xl p-3">
+              <div class="text-xs font-bold text-[#1b344d] mb-2">⚓ ${st.name}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        const overlay = document.getElementById('overlay-vocab-book');
+        list.querySelectorAll('.btn-vocab-speak').forEach(btn => {
+          btn.onclick = () => SoundEngine.speakFrench(btn.dataset.speakWord);
+        });
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      },
+
+      close() {
+        SoundEngine.playClick();
+        const overlay = document.getElementById('overlay-vocab-book');
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        Game.isPaused = this.wasPausedBeforeOpen;
+      }
+    };
+
+    /**
+     * =========================================================
+     * 4. HỆ THỐNG ĐIỀU KHIỂN (BÀN PHÍM + D-PAD ẢO)
+     * =========================================================
+     */
+    const Controls = {
+      keys: { up: false, down: false, left: false, right: false },
+      dpadVisible: true,
+
+      init() {
+        window.addEventListener('keydown', (e) => {
+          if (Game.isPaused) return;
+          const k = e.key.toLowerCase();
+          if (k === 'w' || e.key === 'ArrowUp') { this.keys.up = true; KitchenWorld.clearTarget(); }
+          if (k === 's' || e.key === 'ArrowDown') { this.keys.down = true; KitchenWorld.clearTarget(); }
+          if (k === 'a' || e.key === 'ArrowLeft') { this.keys.left = true; KitchenWorld.clearTarget(); }
+          if (k === 'd' || e.key === 'ArrowRight') { this.keys.right = true; KitchenWorld.clearTarget(); }
+          if (k === 'e' || e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            KitchenWorld.tryInteract();
+          }
+        });
+
+        window.addEventListener('keyup', (e) => {
+          const k = e.key.toLowerCase();
+          if (k === 'w' || e.key === 'ArrowUp') this.keys.up = false;
+          if (k === 's' || e.key === 'ArrowDown') this.keys.down = false;
+          if (k === 'a' || e.key === 'ArrowLeft') this.keys.left = false;
+          if (k === 'd' || e.key === 'ArrowRight') this.keys.right = false;
+        });
+
+        document.querySelectorAll('.dpad-btn').forEach(btn => {
+          const dir = btn.dataset.dir;
+          const start = (e) => {
+            e.preventDefault();
+            if (Game.isPaused) return;
+            this.keys[dir] = true;
+            btn.classList.add('active');
+            KitchenWorld.clearTarget();
+          };
+          const end = () => {
+            this.keys[dir] = false;
+            btn.classList.remove('active');
+          };
+          btn.addEventListener('mousedown', start);
+          btn.addEventListener('touchstart', start, { passive: false });
+          btn.addEventListener('mouseup', end);
+          btn.addEventListener('mouseleave', end);
+          btn.addEventListener('touchend', end);
+        });
+      },
+
+      toggleDpad() {
+        this.dpadVisible = !this.dpadVisible;
+        document.getElementById('virtual-controls').classList.toggle('hidden', !this.dpadVisible);
+        SoundEngine.playClick();
+      }
+    };
+
+    /**
+     * =========================================================
+     * 5. KHÔNG GIAN CĂN BẾP TÀU THỦY 2D (HTML5 CANVAS)
+     * =========================================================
+     */
+    const KitchenWorld = {
+      canvas: null,
+      ctx: null,
+      width: 800,
+      height: 500,
+      time: 0,
+
+      player: {
+        x: 400,
+        y: 280,
+        radius: 18,
+        speed: 3.5,
+        facing: 'down',
+        walkCycle: 0,
+        isMoving: false
+      },
+
+      clickTarget: null,
+      nearbyStation: null,
+      steamParticles: [],
+
+      // 5 Điểm tương tác trong căn bếp
+      stations: [
+        { id: 'prep',   label: 'Bàn Sơ Chế',     actionText: 'Chọn & Cắt nguyên liệu', x: 48,  y: 112, w: 175, h: 80, icon: '🔪' },
+        { id: 'stove',  label: 'Lò Than & Bếp',  actionText: 'Nhóm lửa nấu món',       x: 575, y: 112, w: 175, h: 82, icon: '🔥' },
+        { id: 'tray',   label: 'Bàn Khay Đựng',  actionText: 'Xếp món lên khay',       x: 48,  y: 362, w: 175, h: 80, icon: '🍽️' },
+        { id: 'waiter', label: 'NPC Bồi Bàn',    actionText: 'Giao khay món ăn',       x: 635, y: 226, w: 118, h: 98, icon: '🤵' },
+        { id: 'study',  label: 'Bàn Học Đèn Dầu',actionText: 'Học tiếng Pháp',         x: 580, y: 368, w: 170, h: 76, icon: '📖' }
+      ],
+
+      init() {
+        this.canvas = document.getElementById('kitchen-canvas');
+        this.ctx = this.canvas.getContext('2d');
+
+        for (let i = 0; i < 12; i++) {
+          this.steamParticles.push({
+            x: 620 + Math.random() * 85,
+            y: 120 + Math.random() * 25,
+            r: 4 + Math.random() * 7,
+            vy: 0.35 + Math.random() * 0.4,
+            alpha: Math.random() * 0.5
+          });
+        }
+
+        const handlePointer = (clientX, clientY) => {
+          if (Game.isPaused) return;
+          const rect = this.canvas.getBoundingClientRect();
+          const cx = (clientX - rect.left) * (this.width / rect.width);
+          const cy = (clientY - rect.top) * (this.height / rect.height);
+
+          let clickedStation = null;
+          for (const st of this.stations) {
+            if (cx >= st.x - 10 && cx <= st.x + st.w + 10 && cy >= st.y - 10 && cy <= st.y + st.h + 10) {
+              clickedStation = st;
+              break;
+            }
+          }
+
+          if (clickedStation) {
+            const pos = this.getStationStandPoint(clickedStation);
+            this.clickTarget = { x: pos.x, y: pos.y, autoStationId: clickedStation.id };
+          } else {
+            this.clickTarget = {
+              x: Math.max(46, Math.min(this.width - 46, cx)),
+              y: Math.max(108, Math.min(this.height - 46, cy)),
+              autoStationId: null
+            };
+          }
+          SoundEngine.playClick();
+        };
+
+        this.canvas.addEventListener('mousedown', (e) => handlePointer(e.clientX, e.clientY));
+        this.canvas.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: false });
+
+        requestAnimationFrame(() => this.loop());
+      },
+
+      resetPlayerPosition() {
+        this.player.x = 400;
+        this.player.y = 280;
+        this.player.facing = 'down';
+        this.clickTarget = null;
+      },
+
+      clearTarget() { this.clickTarget = null; },
+
+      getStationStandPoint(st) {
+        if (st.id === 'prep' || st.id === 'stove') return { x: st.x + st.w / 2, y: st.y + st.h + 26 };
+        if (st.id === 'tray' || st.id === 'study') return { x: st.x + st.w / 2, y: st.y - 26 };
+        if (st.id === 'waiter') return { x: st.x - 28, y: st.y + st.h / 2 };
+        return { x: 400, y: 280 };
+      },
+
+      collides(nx, ny) {
+        const r = this.player.radius;
+        if (nx - r < 34 || nx + r > this.width - 34 || ny - r < 96 || ny + r > this.height - 32) return true;
+        for (const st of this.stations) {
+          const closestX = Math.max(st.x, Math.min(nx, st.x + st.w));
+          const closestY = Math.max(st.y, Math.min(ny, st.y + st.h));
+          const dx = nx - closestX;
+          const dy = ny - closestY;
+          if (dx * dx + dy * dy < r * r) return true;
+        }
+        return false;
+      },
+
+      update() {
+        this.time += 0.03;
+
+        for (const p of this.steamParticles) {
+          p.y -= p.vy;
+          p.x += Math.sin(this.time + p.y * 0.05) * 0.3;
+          p.alpha -= 0.006;
+          if (p.alpha <= 0) {
+            p.x = 620 + Math.random() * 85;
+            p.y = 128 + Math.random() * 14;
+            p.alpha = 0.45 + Math.random() * 0.25;
+          }
+        }
+
+        if (Game.isPaused) return;
+
+        let dx = 0, dy = 0;
+        if (Controls.keys.up) dy -= 1;
+        if (Controls.keys.down) dy += 1;
+        if (Controls.keys.left) dx -= 1;
+        if (Controls.keys.right) dx += 1;
+
+        if (dx === 0 && dy === 0 && this.clickTarget) {
+          const distX = this.clickTarget.x - this.player.x;
+          const distY = this.clickTarget.y - this.player.y;
+          const dist = Math.hypot(distX, distY);
+          if (dist > 6) {
+            dx = distX / dist;
+            dy = distY / dist;
+          } else {
+            const autoId = this.clickTarget.autoStationId;
+            this.clickTarget = null;
+            if (autoId) this.interactWith(autoId);
+          }
+        }
+
+        if (dx !== 0 || dy !== 0) {
+          const len = Math.hypot(dx, dy);
+          dx = (dx / len) * this.player.speed;
+          dy = (dy / len) * this.player.speed;
+
+          let moved = false;
+          if (!this.collides(this.player.x + dx, this.player.y)) { this.player.x += dx; moved = true; }
+          if (!this.collides(this.player.x, this.player.y + dy)) { this.player.y += dy; moved = true; }
+
+          if (moved) {
+            this.player.isMoving = true;
+            this.player.walkCycle += 0.25;
+            SoundEngine.playFootstep();
+          } else {
+            this.player.isMoving = false;
+            this.clickTarget = null;
+          }
+
+          if (Math.abs(dx) > Math.abs(dy)) this.player.facing = dx > 0 ? 'right' : 'left';
+          else this.player.facing = dy > 0 ? 'down' : 'up';
+        } else {
+          this.player.isMoving = false;
+        }
+
+        // Tìm trạm gần nhất
+        this.nearbyStation = null;
+        let minDist = Infinity;
+        for (const st of this.stations) {
+          const closestX = Math.max(st.x, Math.min(this.player.x, st.x + st.w));
+          const closestY = Math.max(st.y, Math.min(this.player.y, st.y + st.h));
+          const d = Math.hypot(this.player.x - closestX, this.player.y - closestY);
+          if (d < 46 && d < minDist) {
+            minDist = d;
+            this.nearbyStation = st;
+          }
+        }
+
+        // Cập nhật nút Tương Tác ảo
+        const vBtn = document.getElementById('btn-interact-virtual');
+        const vLbl = document.getElementById('virtual-interact-label');
+        const targetId = Game.getTargetStationId();
+        if (this.nearbyStation) {
+          if (this.nearbyStation.id === targetId) {
+            vBtn.classList.remove('opacity-60');
+            vLbl.textContent = `${this.nearbyStation.icon} ${this.nearbyStation.actionText}`;
+          } else {
+            vBtn.classList.add('opacity-60');
+            vLbl.textContent = `${this.nearbyStation.label} (Chưa đến bước này)`;
+          }
+        } else {
+          vBtn.classList.add('opacity-60');
+          vLbl.textContent = 'Đến gần trạm có dấu (!)';
+        }
+      },
+
+      tryInteract() {
+        if (Game.isPaused || !this.nearbyStation) return;
+        this.interactWith(this.nearbyStation.id);
+      },
+
+      interactWith(stationId) {
+        const targetId = Game.getTargetStationId();
+        if (stationId !== targetId) {
+          SoundEngine.playError();
+          const hints = {
+            prep: 'Hãy tới Bàn Sơ Chế để chọn & cắt nguyên liệu trước!',
+            stove: 'Bạn đã sơ chế xong! Hãy mang nguyên liệu tới Lò Than để nấu.',
+            tray: 'Món đã chín! Hãy mang tới Bàn Khay Đựng để xếp lên khay.',
+            waiter: 'Khay món đã sẵn sàng! Hãy mang ra giao cho NPC Bồi Bàn.',
+            study: 'Ca bếp đã xong! Hãy tới Bàn Học Đèn Dầu để học tiếng Pháp.'
+          };
+          Game.showToast(`💡 ${hints[targetId] || 'Đang chờ đơn hàng mới...'}`);
+          return;
+        }
+
+        if (stationId === 'waiter') {
+          Game.deliverToWaiter();
+        } else {
+          MiniGameManager.open(stationId);
+        }
+      },
+
+      // =========================================
+      // VẼ TOÀN BỘ CĂN BẾP 2D
+      // =========================================
+      draw() {
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.width, this.height);
+
+        // 1. Sàn gỗ có vân
+        ctx.fillStyle = '#8b5e34';
+        ctx.fillRect(0, 92, this.width, this.height - 92);
+        for (let y = 96; y < this.height; y += 28) {
+          ctx.fillStyle = (Math.floor(y / 28) % 2 === 0) ? '#96663a' : '#855830';
+          ctx.fillRect(28, y, this.width - 56, 26);
+          ctx.strokeStyle = 'rgba(42, 22, 10, 0.35)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(28, y);
+          ctx.lineTo(this.width - 28, y);
+          ctx.stroke();
+        }
+
+        // Thảm giữa bếp
+        ctx.fillStyle = 'rgba(138, 43, 35, 0.42)';
+        ctx.strokeStyle = 'rgba(200, 155, 60, 0.5)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(310, 235, 180, 95, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // 2. Tường gỗ bao quanh
+        ctx.fillStyle = '#3d2415';
+        ctx.fillRect(0, 0, this.width, 94);
+        ctx.fillStyle = '#29170d';
+        ctx.fillRect(0, 86, this.width, 10);
+        ctx.fillStyle = '#3d2415';
+        ctx.fillRect(0, 0, 28, this.height);
+        ctx.fillRect(this.width - 28, 0, 28, this.height);
+        ctx.fillRect(0, this.height - 26, this.width, 26);
+
+        // 3. Ba ô cửa sổ tròn (Portholes) nhìn ra biển
+        [210, 400, 590].forEach((px, idx) => this.drawPorthole(ctx, px, 46, 28, idx));
+
+        // 4. Điểm đến Point-and-Click
+        if (this.clickTarget) {
+          const pulse = 8 + Math.sin(this.time * 5) * 3;
+          ctx.strokeStyle = 'rgba(240, 213, 140, 0.85)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(this.clickTarget.x, this.clickTarget.y, pulse, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // 5. Vẽ 5 trạm
+        this.drawStationPrep(ctx, this.stations[0]);
+        this.drawStationStove(ctx, this.stations[1]);
+        this.drawStationTray(ctx, this.stations[2]);
+        this.drawStationWaiter(ctx, this.stations[3]);
+        this.drawStationStudy(ctx, this.stations[4]);
+
+        // 6. Vẽ Anh Văn Ba (kèm vật phẩm đang cầm trên tay)
+        this.drawPlayer(ctx);
+
+        // 7. Hơi nước lò than
+        for (const p of this.steamParticles) {
+          ctx.fillStyle = `rgba(240, 240, 240, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 8. Ánh sáng ấm từ lò than & đèn dầu
+        const glowFire = ctx.createRadialGradient(662, 150, 10, 662, 150, 115);
+        glowFire.addColorStop(0, 'rgba(255, 140, 40, 0.22)');
+        glowFire.addColorStop(1, 'rgba(255, 140, 40, 0)');
+        ctx.fillStyle = glowFire;
+        ctx.fillRect(520, 40, 260, 240);
+
+        const glowLamp = ctx.createRadialGradient(665, 405, 8, 665, 405, 110);
+        glowLamp.addColorStop(0, Game.orderStep === 4 ? 'rgba(255, 220, 100, 0.38)' : 'rgba(255, 200, 90, 0.14)');
+        glowLamp.addColorStop(1, 'rgba(255, 200, 90, 0)');
+        ctx.fillStyle = glowLamp;
+        ctx.fillRect(540, 290, 250, 210);
+
+        // 9. Nhãn tên, dấu (!) chỉ đúng trạm tiếp theo & bong bóng [E]
+        for (const st of this.stations) {
+          this.drawStationOverlay(ctx, st);
+        }
+      },
+
+      drawPorthole(ctx, cx, cy, r, idx) {
+        const wavePower = STAGES[Game.stageIdx]?.wavePower || 1;
+        ctx.save();
+        ctx.fillStyle = '#b38327';
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#5c3d0c';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.clip();
+
+        ctx.fillStyle = '#7ec8e3';
+        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+        const cloudX = cx - r + ((this.time * 12 + idx * 25) % (r * 2 + 24)) - 12;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.beginPath();
+        ctx.arc(cloudX, cy - 9, 7, 0, Math.PI * 2);
+        ctx.arc(cloudX + 7, cy - 11, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        const waveY = cy + 6 + Math.sin(this.time * 1.8 * wavePower + idx) * (3 * wavePower);
+        ctx.fillStyle = '#1b4965';
+        ctx.beginPath();
+        ctx.moveTo(cx - r, waveY);
+        ctx.quadraticCurveTo(cx, waveY - 5 * wavePower, cx + r, waveY);
+        ctx.lineTo(cx + r, cy + r);
+        ctx.lineTo(cx - r, cy + r);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      },
+
+      drawStationPrep(ctx, st) {
+        ctx.fillStyle = '#6b4226';
+        ctx.strokeStyle = '#3b2012';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(st.x, st.y, st.w, st.h, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Thớt gỗ & rổ nguyên liệu
+        ctx.fillStyle = '#d4a373';
+        ctx.fillRect(st.x + 16, st.y + 16, 74, 48);
+        ctx.strokeStyle = '#8b5e34';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(st.x + 16, st.y + 16, 74, 48);
+
+        ctx.font = '24px serif';
+        ctx.fillText('🥔', st.x + 22, st.y + 48);
+        ctx.fillText('🔪', st.x + 56, st.y + 48);
+        ctx.fillText('🧺', st.x + 115, st.y + 50);
+      },
+
+      drawStationStove(ctx, st) {
+        ctx.fillStyle = '#2b2d42';
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(st.x, st.y, st.w, st.h, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        const flicker = Math.sin(this.time * 8) * 3;
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.roundRect(st.x + 22, st.y + 18, 72, 44, 6);
+        ctx.fill();
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(st.x + 58, st.y + 42, 14 + flicker * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '26px serif';
+        ctx.fillText('🔥', st.x + 42, st.y + 48);
+        ctx.fillText('🍲', st.x + 114, st.y + 50);
+      },
+
+      drawStationTray(ctx, st) {
+        ctx.fillStyle = '#5e351e';
+        ctx.strokeStyle = '#c89b3c';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(st.x, st.y, st.w, st.h, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Chồng khay đồng thau & lồng bàn bạc
+        ctx.fillStyle = '#e0b354';
+        ctx.strokeStyle = '#6b4910';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(st.x + 18, st.y + 18, 78, 44, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.arc(st.x + 132, st.y + 42, 17, Math.PI, 0);
+        ctx.fill();
+        ctx.strokeStyle = '#64748b';
+        ctx.stroke();
+
+        ctx.font = '24px serif';
+        ctx.fillText('🍽️', st.x + 42, st.y + 48);
+        ctx.fillText('🌿', st.x + 118, st.y + 50);
+      },
+
+      drawStationWaiter(ctx, st) {
+        // Quầy giao món
+        ctx.fillStyle = '#4b2c1a';
+        ctx.strokeStyle = '#c89b3c';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(st.x, st.y, st.w, st.h, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Vẽ NPC Bồi Bàn (ghi-lê đen, sơ mi trắng, nơ cổ, khăn trắng)
+        const wx = st.x + st.w / 2 + 6;
+        const wy = st.y + st.h / 2 + 8;
+
+        // Thân áo ghi-lê đen
+        ctx.fillStyle = '#111827';
+        ctx.beginPath();
+        ctx.roundRect(wx - 13, wy - 8, 26, 24, 5);
+        ctx.fill();
+        // Cổ áo trắng & nơ đỏ
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(wx - 6, wy - 8);
+        ctx.lineTo(wx + 6, wy - 8);
+        ctx.lineTo(wx, wy + 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(wx - 4, wy - 6, 8, 4);
+
+        // Khăn trắng vắt tay
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(wx - 17, wy + 1, 7, 13);
+
+        // Đầu & tóc
+        ctx.fillStyle = '#f1c27d';
+        ctx.beginPath();
+        ctx.arc(wx, wy - 17, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#3b2f2f';
+        ctx.beginPath();
+        ctx.arc(wx, wy - 20, 11, Math.PI, Math.PI * 2);
+        ctx.fill();
+        // Mắt
+        ctx.fillStyle = '#111';
+        ctx.beginPath();
+        ctx.arc(wx - 4, wy - 16, 1.5, 0, Math.PI * 2);
+        ctx.arc(wx + 2, wy - 16, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bong bóng hiển thị món đang chờ trên đầu NPC Bồi Bàn
+        if (Game.currentRecipe && Game.orderStep < 4) {
+          ctx.fillStyle = '#fffdf7';
+          ctx.strokeStyle = '#c89b3c';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(wx - 28, wy - 22, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = '18px serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(Game.currentRecipe.icon, wx - 28, wy - 16);
+        }
+      },
+
+      drawStationStudy(ctx, st) {
+        const unlocked = Game.orderStep === 4;
+        ctx.fillStyle = unlocked ? '#7c4d2b' : '#4a3525';
+        ctx.strokeStyle = unlocked ? '#f0d58c' : '#2a1d14';
+        ctx.lineWidth = unlocked ? 3.5 : 2.5;
+        ctx.beginPath();
+        ctx.roundRect(st.x, st.y, st.w, st.h, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Ánh sáng ngọn đèn dầu nhấp nháy nhẹ trên bàn học
+        if (unlocked) {
+          const glow = 16 + Math.sin(this.time * 7) * 2.5;
+          ctx.fillStyle = 'rgba(253, 224, 71, 0.32)';
+          ctx.beginPath();
+          ctx.arc(st.x + 100, st.y + 34, glow, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.font = '26px serif';
+        ctx.fillText('📖', st.x + 28, st.y + 48);
+        ctx.fillText('🪔', st.x + 88, st.y + 48);
+        if (!unlocked) {
+          ctx.font = '18px serif';
+          ctx.fillText('🔒', st.x + 132, st.y + 46);
+        }
+      },
+
+      drawStationOverlay(ctx, st) {
+        const cx = st.x + st.w / 2;
+        const targetId = Game.getTargetStationId();
+        const isTarget = (st.id === targetId);
+
+        // Nhãn tên nhỏ dưới/trên trạm
+        ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(255, 249, 236, 0.92)';
+        ctx.fillText(st.label, cx, st.y + st.h - 6);
+
+        // Dấu (!) vàng nhấp nháy chỉ đúng trạm tiếp theo của chuỗi
+        if (isTarget) {
+          const bounce = Math.sin(this.time * 5.5) * 4;
+          const topY = st.y - 12 + bounce;
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.arc(cx, topY, 14, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#241508';
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillText('!', cx, topY + 6);
+        }
+
+        // Bong bóng nhắc [E] khi đứng gần
+        if (this.nearbyStation && this.nearbyStation.id === st.id) {
+          const text = isTarget ? `[E] ${st.actionText}` : st.label;
+          ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
+          const tw = ctx.measureText(text).width + 20;
+          const bx = Math.max(36, Math.min(this.width - tw - 36, cx - tw / 2));
+          const by = st.y + st.h + 6 > this.height - 42 ? st.y - 44 : st.y + st.h + 6;
+
+          ctx.fillStyle = 'rgba(27, 52, 77, 0.95)';
+          ctx.strokeStyle = '#f0d58c';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw, 26, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#f6ebd6';
+          ctx.fillText(text, bx + tw / 2, by + 17);
+        }
+      },
+
+      drawPlayer(ctx) {
+        const p = this.player;
+        const bob = p.isMoving ? Math.abs(Math.sin(p.walkCycle)) * 4 : 0;
+        const legSwing = p.isMoving ? Math.sin(p.walkCycle) * 5 : 0;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+
+        // Bóng đổ
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.beginPath();
+        ctx.ellipse(0, 16, 16, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Chân
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.roundRect(-9, 6 + legSwing * 0.6, 7, 11, 3);
+        ctx.roundRect(2, 6 - legSwing * 0.6, 7, 11, 3);
+        ctx.fill();
+
+        // Áo sơ mi trắng
+        ctx.fillStyle = '#f8fafc';
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(-12, -10 - bob, 24, 20, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        // Tạp dề phụ bếp
+        ctx.fillStyle = '#335c67';
+        ctx.fillRect(-9, -3 - bob, 18, 13);
+
+        // Tay
+        ctx.fillStyle = '#f1c27d';
+        ctx.beginPath();
+        ctx.arc(-14, -1 - bob - legSwing * 0.5, 4, 0, Math.PI * 2);
+        ctx.arc(14, -1 - bob + legSwing * 0.5, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Đầu & tóc đen
+        ctx.fillStyle = '#f1c27d';
+        ctx.strokeStyle = '#5c3d2e';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(0, -18 - bob, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#1a1a1a';
+        ctx.beginPath();
+        ctx.arc(0, -21 - bob, 11, Math.PI, Math.PI * 2);
+        ctx.fill();
+
+        if (p.facing !== 'up') {
+          const eyeX = p.facing === 'left' ? -3 : (p.facing === 'right' ? 3 : 0);
+          ctx.fillStyle = '#1a1a1a';
+          ctx.beginPath();
+          ctx.arc(-3.5 + eyeX, -17 - bob, 1.5, 0, Math.PI * 2);
+          ctx.arc(3.5 + eyeX, -17 - bob, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Hiển thị vật phẩm đang cầm trên tay Anh Văn Ba
+        if (Game.carrying !== 'none') {
+          const holdX = p.facing === 'left' ? -18 : (p.facing === 'right' ? 18 : 0);
+          const holdY = p.facing === 'up' ? -26 - bob : 2 - bob;
+          ctx.font = '20px serif';
+          ctx.textAlign = 'center';
+          const icon = Game.carrying === 'prepped' ? '🥗' : (Game.carrying === 'cooked' ? '🍲' : '🍽️');
+          ctx.fillText(icon, holdX, holdY);
+        }
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Anh Văn Ba', 0, 30);
+
+        ctx.restore();
+      },
+
+      loop() {
+        this.update();
+        this.draw();
+        requestAnimationFrame(() => this.loop());
+      }
+    };
+
+    /**
+     * =========================================================
+     * 6. QUẢN LÝ MINI-GAME THEO CHUỖI (SƠ CHẾ, NẤU, KHAY, HỌC)
+     * =========================================================
+     */
+    const MiniGameManager = {
+      activeCleanup: null,
+
+      open(stationId) {
+        Game.isPaused = true;
+        SoundEngine.playClick();
+
+        const overlay = document.getElementById('overlay-minigame');
+        const content = document.getElementById('mg-content');
+        content.innerHTML = '';
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+
+        const stage = STAGES[Game.stageIdx];
+
+        if (stationId === 'prep') {
+          this.activeCleanup = this.runStep1A_SelectIngredients(content);
+        } else if (stationId === 'stove') {
+          this.activeCleanup = this.runStep2_CookStove(content, stage.cookSec, stage.wavePower);
+        } else if (stationId === 'tray') {
+          this.activeCleanup = this.runStep3_PlatingTray(content);
+        } else if (stationId === 'study') {
+          this.activeCleanup = this.runStep4_OilLampStudy(content, stage);
+        }
+      },
+
+      close() {
+        if (this.activeCleanup) {
+          this.activeCleanup();
+          this.activeCleanup = null;
+        }
+        const overlay = document.getElementById('overlay-minigame');
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        Game.isPaused = false;
+      },
+
+      /* ---------------------------------------------------------
+         BƯỚC 1A: CHỌN ĐÚNG 3 NGUYÊN LIỆU CHO MÓN YÊU CẦU
+         --------------------------------------------------------- */
+      runStep1A_SelectIngredients(container) {
+        const recipe = Game.currentRecipe;
+        document.getElementById('mg-title').textContent = `🧺 Bước 1A: Chọn nguyên liệu - ${recipe.name}`;
+        document.getElementById('mg-desc').textContent = `Chọn đúng 3 nguyên liệu cần thiết cho món ${recipe.name} (${recipe.frName}):`;
+
+        const box = document.createElement('div');
+        box.className = 'w-full flex flex-col items-center gap-3';
+
+        // Gợi ý công thức phía trên
+        const hintHtml = recipe.ingredients.map(id => `<span class="px-2 py-0.5 bg-amber-100 border border-amber-400 rounded-md font-bold">${INGREDIENTS[id].emoji} ${INGREDIENTS[id].name}</span>`).join(' ');
+        box.innerHTML = `
+          <div class="w-full bg-[#fff9ec] border border-[#c89b3c] rounded-xl p-2.5 text-center text-xs text-[#3b2012]">
+            <span class="font-semibold">Công thức cần:</span> ${hintHtml}
+          </div>
+          <div id="ing-feedback" class="h-5 text-xs font-bold text-center text-[#1b344d]">Hãy nhấp chọn 3 nguyên liệu bên dưới</div>
+          <div id="ing-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full"></div>
+        `;
+        container.appendChild(box);
+
+        const grid = box.querySelector('#ing-grid');
+        const feedback = box.querySelector('#ing-feedback');
+
+        Object.values(INGREDIENTS).forEach(ing => {
+          const alreadyPicked = Game.ingredientsSelected.includes(ing.id);
+          const card = document.createElement('button');
+          card.className = `p-3 rounded-xl border-2 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+            alreadyPicked
+              ? 'bg-green-100 border-green-600 text-green-900'
+              : 'bg-[#fffdf7] border-[#c89b3c] hover:bg-amber-50 text-[#2a1d14]'
+          }`;
+          card.innerHTML = `
+            <span class="text-3xl">${ing.emoji}</span>
+            <span class="text-xs font-bold">${ing.name}</span>
+          `;
+
+          card.onclick = () => {
+            if (Game.ingredientsSelected.includes(ing.id)) return;
+
+            if (recipe.ingredients.includes(ing.id)) {
+              SoundEngine.playSelectRight();
+              Game.ingredientsSelected.push(ing.id);
+              Game.updateUI();
+              card.className = 'p-3 rounded-xl border-2 flex flex-col items-center justify-center gap-1 bg-green-100 border-green-600 text-green-900 scale-95';
+              feedback.textContent = `✅ Đúng rồi! Đã chọn ${ing.name} (${Game.ingredientsSelected.length}/3)`;
+              feedback.className = 'h-5 text-xs font-bold text-center text-green-700';
+
+              if (Game.ingredientsSelected.length === 3) {
+                setTimeout(() => {
+                  container.innerHTML = '';
+                  this.activeCleanup = this.runStep1B_SliceCanvas(container, [...recipe.ingredients]);
+                }, 400);
+              }
+            } else {
+              SoundEngine.playError();
+              card.classList.add('shake', 'border-red-500', 'bg-red-50');
+              feedback.textContent = `❌ Món này không cần ${ing.name}! Hãy chọn lại nhé.`;
+              feedback.className = 'h-5 text-xs font-bold text-center text-red-600';
+              setTimeout(() => card.classList.remove('shake', 'border-red-500', 'bg-red-50'), 420);
+            }
+          };
+
+          grid.appendChild(card);
+        });
+
+        return () => {};
+      },
+
+      /* ---------------------------------------------------------
+         BƯỚC 1B: CẮT NGUYÊN LIỆU THEO ĐƯỜNG NÉT ĐỨT (CANVAS)
+         --------------------------------------------------------- */
+      runStep1B_SliceCanvas(container, ingIds) {
+        let currentIdx = 0;
+
+        document.getElementById('mg-title').textContent = '🔪 Bước 1B: Cắt nguyên liệu theo đường nét đứt';
+        document.getElementById('mg-desc').textContent = 'Nhấn giữ và kéo/vuốt chuột (hoặc ngón tay) dọc theo các đường nét đứt trên từng nguyên liệu!';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'w-full flex flex-col items-center gap-2.5';
+        wrap.innerHTML = `
+          <div class="w-full max-w-[440px] flex justify-between items-center text-xs font-bold text-[#3b2012] bg-[#fff9ec] border border-[#c89b3c] px-3 py-1.5 rounded-lg">
+            <span id="slice-ing-label">Nguyên liệu 1/3</span>
+            <span id="slice-cut-status" class="text-amber-700">Cắt theo đường nét đứt</span>
+          </div>
+          <canvas id="slice-canvas" width="440" height="240"></canvas>
+        `;
+        container.appendChild(wrap);
+
+        const canvas = wrap.querySelector('#slice-canvas');
+        const ctx = canvas.getContext('2d');
+        const labelEl = wrap.querySelector('#slice-ing-label');
+        const statusEl = wrap.querySelector('#slice-cut-status');
+
+        let lines = []; // { x, y1, y2, sliced, hitTop, hitBot }
+        let isDragging = false;
+        let trail = [];
+        let transitioning = false;
+
+        const setupIngredient = () => {
+          const ing = INGREDIENTS[ingIds[currentIdx]];
+          labelEl.textContent = `Nguyên liệu ${currentIdx + 1}/3: ${ing.emoji} ${ing.name}`;
+          statusEl.textContent = `Cần cắt ${ing.cuts} đường nét đứt`;
+          trail = [];
+          lines = [];
+          const count = ing.cuts;
+          const span = 120;
+          const startX = 220 - span / 2;
+          for (let i = 0; i < count; i++) {
+            const lx = count === 2 ? (185 + i * 70) : (startX + i * (span / (count - 1)));
+            lines.push({ x: lx, y1: 52, y2: 188, sliced: false, hitTop: false, hitBot: false });
+          }
+          drawScene();
+        };
+
+        // Vẽ từng loại nguyên liệu rõ nét trên thớt gỗ
+        const drawIngredientShape = (id, splitOffset) => {
+          ctx.save();
+          ctx.translate(220, 120);
+
+          if (id === 'potato') {
+            ctx.fillStyle = '#c68b59';
+            ctx.strokeStyle = '#6b4226';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 95 + splitOffset, 56, 0, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#8b5a2b';
+            [-45, 25, -10, 50].forEach((px, i) => {
+              ctx.beginPath(); ctx.arc(px, (i % 2 === 0 ? -15 : 18), 4, 0, Math.PI * 2); ctx.fill();
+            });
+          } else if (id === 'carrot') {
+            ctx.fillStyle = '#f97316';
+            ctx.strokeStyle = '#9a3412';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(-105, -24);
+            ctx.lineTo(95, -8);
+            ctx.quadraticCurveTo(115, 0, 95, 8);
+            ctx.lineTo(-105, 24);
+            ctx.quadraticCurveTo(-120, 0, -105, -24);
+            ctx.fill(); ctx.stroke();
+            // Cuống xanh
+            ctx.fillStyle = '#16a34a';
+            ctx.beginPath();
+            ctx.ellipse(-118, 0, 14, 18, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (id === 'onion') {
+            ctx.fillStyle = '#d8b4fe';
+            ctx.strokeStyle = '#7e22ce';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 82, 62, 0, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = 'rgba(126, 34, 206, 0.35)';
+            ctx.beginPath(); ctx.ellipse(0, 0, 55, 42, 0, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(0, 0, 28, 22, 0, 0, Math.PI * 2); ctx.stroke();
+          } else if (id === 'beef') {
+            ctx.fillStyle = '#b91c1c';
+            ctx.strokeStyle = '#7f1d1d';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.roundRect(-100, -52, 200, 104, 34);
+            ctx.fill(); ctx.stroke();
+            // Vân mỡ trắng
+            ctx.strokeStyle = '#fecaca';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(-60, -25); ctx.quadraticCurveTo(0, 5, 65, -20);
+            ctx.moveTo(-50, 20); ctx.quadraticCurveTo(10, -5, 55, 25);
+            ctx.stroke();
+          } else if (id === 'fish') {
+            ctx.fillStyle = '#60a5fa';
+            ctx.strokeStyle = '#1e3a8a';
+            ctx.lineWidth = 3;
+            // Đuôi cá
+            ctx.beginPath();
+            ctx.moveTo(80, 0); ctx.lineTo(120, -34); ctx.lineTo(120, 34); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            // Thân cá
+            ctx.beginPath();
+            ctx.ellipse(-10, 0, 96, 44, 0, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+            // Mắt cá
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(-72, -10, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#111';
+            ctx.beginPath(); ctx.arc(-74, -10, 3.5, 0, Math.PI * 2); ctx.fill();
+          } else if (id === 'tomato') {
+            ctx.fillStyle = '#ef4444';
+            ctx.strokeStyle = '#991b1b';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.ellipse(0, 4, 82, 62, 0, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#15803d';
+            ctx.beginPath();
+            ctx.arc(0, -52, 12, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (id === 'lettuce') {
+            ctx.fillStyle = '#4ade80';
+            ctx.strokeStyle = '#166534';
+            ctx.lineWidth = 3;
+            [-36, 0, 36].forEach((ox, i) => {
+              ctx.beginPath();
+              ctx.ellipse(ox, (i === 1 ? -4 : 6), 54, 48, 0, 0, Math.PI * 2);
+              ctx.fill(); ctx.stroke();
+            });
+          } else if (id === 'bread') {
+            ctx.fillStyle = '#d97706';
+            ctx.strokeStyle = '#78350f';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(-115, -36, 230, 72, 34);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fde68a';
+            [-55, 0, 55].forEach(bx => {
+              ctx.beginPath(); ctx.ellipse(bx, -8, 16, 6, -0.4, 0, Math.PI * 2); ctx.fill();
+            });
+          }
+          ctx.restore();
+        };
+
+        const drawScene = () => {
+          // Thớt gỗ nền
+          ctx.fillStyle = '#c79a63';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.strokeStyle = '#a57542';
+          ctx.lineWidth = 2;
+          for (let y = 20; y < canvas.height; y += 24) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+          }
+
+          const slicedCount = lines.filter(l => l.sliced).length;
+          drawIngredientShape(ingIds[currentIdx], slicedCount * 4);
+
+          // Vẽ các đường nét đứt hoặc vết cắt đã hoàn thành
+          lines.forEach(l => {
+            ctx.save();
+            if (l.sliced) {
+              // Vết cắt thực sắc gọn
+              ctx.strokeStyle = '#3b2012';
+              ctx.lineWidth = 4;
+              ctx.beginPath();
+              ctx.moveTo(l.x, l.y1);
+              ctx.lineTo(l.x, l.y2);
+              ctx.stroke();
+            } else {
+              // Đường nét đứt chỉ dẫn + mũi tên
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 3.5;
+              ctx.setLineDash([8, 6]);
+              ctx.beginPath();
+              ctx.moveTo(l.x, l.y1);
+              ctx.lineTo(l.x, l.y2);
+              ctx.stroke();
+              ctx.setLineDash([]);
+
+              // Mũi tên chỉ hướng cắt xuống
+              ctx.fillStyle = '#fef08a';
+              ctx.beginPath();
+              ctx.moveTo(l.x - 8, l.y1 - 2);
+              ctx.lineTo(l.x + 8, l.y1 - 2);
+              ctx.lineTo(l.x, l.y1 + 10);
+              ctx.closePath();
+              ctx.fill();
+            }
+            ctx.restore();
+          });
+
+          // Vệt dao sáng theo con trỏ
+          if (trail.length > 1) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(trail[0].x, trail[0].y);
+            for (let i = 1; i < trail.length; i++) ctx.lineTo(trail[i].x, trail[i].y);
+            ctx.stroke();
+            ctx.restore();
+          }
+        };
+
+        const getPos = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return {
+            x: (clientX - rect.left) * (canvas.width / rect.width),
+            y: (clientY - rect.top) * (canvas.height / rect.height)
+          };
+        };
+
+        const handleMove = (e) => {
+          if (!isDragging || transitioning) return;
+          if (e.cancelable) e.preventDefault();
+          const pos = getPos(e);
+          trail.push(pos);
+          if (trail.length > 12) trail.shift();
+
+          // Kiểm tra xem người chơi có kéo dọc qua đường nét đứt không
+          lines.forEach(l => {
+            if (l.sliced) return;
+            if (Math.abs(pos.x - l.x) < 22) {
+              if (pos.y >= l.y1 - 15 && pos.y <= 115) l.hitTop = true;
+              if (pos.y >= 125 && pos.y <= l.y2 + 15) l.hitBot = true;
+              if (l.hitTop && l.hitBot) {
+                l.sliced = true;
+                SoundEngine.playSlice();
+                const rem = lines.filter(x => !x.sliced).length;
+                statusEl.textContent = rem > 0 ? `Còn ${rem} đường cắt nữa!` : '✨ Đã thái xong!';
+              }
+            }
+          });
+
+          drawScene();
+
+          // Nếu cắt xong tất cả đường trên nguyên liệu hiện tại
+          if (lines.every(l => l.sliced)) {
+            transitioning = true;
+            setTimeout(() => {
+              currentIdx++;
+              if (currentIdx < ingIds.length) {
+                transitioning = false;
+                setupIngredient();
+              } else {
+                this.close();
+                Game.onPrepFinished();
+              }
+            }, 350);
+          }
+        };
+
+        const onStart = (e) => {
+          if (e.cancelable) e.preventDefault();
+          isDragging = true;
+          trail = [getPos(e)];
+        };
+        const onEnd = () => {
+          isDragging = false;
+          trail = [];
+          drawScene();
+        };
+
+        canvas.addEventListener('mousedown', onStart);
+        canvas.addEventListener('mousemove', handleMove);
+        window.addEventListener('mouseup', onEnd);
+        canvas.addEventListener('touchstart', onStart, { passive: false });
+        canvas.addEventListener('touchmove', handleMove, { passive: false });
+        window.addEventListener('touchend', onEnd);
+
+        setupIngredient();
+
+        return () => {
+          window.removeEventListener('mouseup', onEnd);
+          window.removeEventListener('touchend', onEnd);
+        };
+      },
+
+      /* ---------------------------------------------------------
+         BƯỚC 2: NHÓM LỬA & NẤU MÓN ĐA TÁC VỤ TẠI LÒ THAN
+         --------------------------------------------------------- */
+      runStep2_CookStove(container, targetSec, difficulty) {
+        let disposed = false;
+        let subCleanup = () => {};
+
+        const switchSub = (fn) => {
+          if (disposed) return;
+          subCleanup();
+          container.innerHTML = '';
+          subCleanup = fn() || (() => {});
+        };
+
+        subCleanup = this.runStep2A_KindleStove(container, () => {
+          switchSub(() => this.runStep2B_CookManage(container, targetSec, difficulty));
+        });
+
+        return () => {
+          disposed = true;
+          subCleanup();
+        };
+      },
+
+      runStep2A_KindleStove(container, onDone) {
+        const recipe = Game.currentRecipe;
+        const profile = recipe.cookProfile;
+        const stageIdx = Game.stageIdx;
+
+        // Tình trạng lò thay đổi đa dạng theo chặng & số đơn đã làm
+        let condition = 'cold';
+        if (stageIdx >= 1 && Game.ordersDoneInStage % 2 === 1) condition = 'windy';
+        else if (Game.ordersDoneInStage > 0) condition = 'ashy';
+
+        const condMeta = {
+          cold:  { title: 'Lò nguội hoàn toàn', desc: 'Cần xếp dăm gỗ mồi, xúc than đá, đánh lửa và bơm ống bễ thổi bùng ngọn lửa!' },
+          ashy:  { title: 'Lò còn nhiều tro xỉ tắc gió', desc: 'Cần cào sạch tro xỉ cũ trước, thêm than mới rồi bơm ống bễ khơi hồng bếp!' },
+          windy: { title: 'Gió biển lùa làm tắt hơi lò', desc: 'Hãy hạ tấm chắn gió biển, xếp mồi gỗ, xúc than và đánh lửa bơm bễ lên nhiệt!' }
+        }[condition];
+
+        document.getElementById('mg-title').textContent = `🔥 Bước 2A: Nhóm lò than - ${recipe.name}`;
+        document.getElementById('mg-desc').textContent = `${condMeta.title}: ${condMeta.desc}`;
+
+        const phasesByCond = {
+          cold:  ['kindling', 'coal', 'spark', 'bellows'],
+          ashy:  ['rake', 'coal', 'bellows'],
+          windy: ['shutter', 'kindling', 'coal', 'spark', 'bellows']
+        };
+        const phases = phasesByCond[condition];
+        let phaseIdx = 0;
+
+        // Trạng thái nhóm lò
+        let ashLeft = condition === 'ashy' ? 3 : 0;
+        let shutterClosed = condition !== 'windy';
+        let woodCount = condition === 'ashy' ? 3 : 0;
+        let coalCount = 0;
+        const coalNeed = profile.requiredCoal;
+        let ignited = condition === 'ashy';
+        let bellowsHeat = 0;
+        let sparks = [];
+        let puffs = [];
+        let doneFired = false;
+        let rafId = null;
+
+        const box = document.createElement('div');
+        box.className = 'w-full bg-[#2c1a12] text-[#f6ebd6] border-4 border-[#5e351e] rounded-2xl p-4 flex flex-col items-center gap-3';
+        box.innerHTML = `
+          <div id="kindle-steps" class="flex flex-wrap justify-center gap-1.5 text-[11px] font-bold w-full"></div>
+          <canvas id="stove-kindle-canvas" width="480" height="175" class="mg-canvas max-w-[480px] cursor-pointer bg-[#1a0f0a]"></canvas>
+          <div class="w-full max-w-md">
+            <div class="flex justify-between text-xs mb-1">
+              <span id="kindle-status-txt" class="text-amber-300 font-bold">Sẵn sàng nhóm lò...</span>
+              <span id="kindle-heat-pct" class="font-bold text-orange-300">0%</span>
+            </div>
+            <div class="w-full bg-black/50 h-3 rounded-full overflow-hidden border border-[#5e351e]">
+              <div id="kindle-heat-bar" class="bg-gradient-to-r from-orange-600 via-amber-400 to-yellow-300 h-full transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+          <div id="kindle-actions" class="flex flex-wrap justify-center gap-2 w-full"></div>
+          <div class="text-[11px] text-amber-200/80">💡 Có thể chạm trực tiếp vào họng lò trên hình hoặc bấm nút / phím <kbd class="px-1.5 py-0.5 bg-black/40 border border-amber-500/40 rounded">Space</kbd></div>
+        `;
+        container.appendChild(box);
+
+        const canvas = box.querySelector('#stove-kindle-canvas');
+        const ctx = canvas.getContext('2d');
+        const stepsEl = box.querySelector('#kindle-steps');
+        const statusTxt = box.querySelector('#kindle-status-txt');
+        const heatPct = box.querySelector('#kindle-heat-pct');
+        const heatBar = box.querySelector('#kindle-heat-bar');
+        const actionsEl = box.querySelector('#kindle-actions');
+
+        const phaseLabels = {
+          rake: '🧹 Cào tro xỉ',
+          shutter: '🛡️ Hạ chắn gió',
+          kindling: '🪵 Xếp mồi gỗ',
+          coal: '🪨 Xúc than đá',
+          spark: '🔥 Đánh lửa mồi',
+          bellows: '💨 Bơm ống bễ'
+        };
+
+        const renderStepBadges = () => {
+          stepsEl.innerHTML = phases.map((ph, idx) => {
+            let cls = 'bg-black/35 text-amber-200/60 border-white/10';
+            if (idx < phaseIdx) cls = 'bg-green-800/80 text-green-100 border-green-400';
+            else if (idx === phaseIdx) cls = 'bg-amber-500 text-[#241508] border-yellow-200 shadow';
+            return `<span class="px-2 py-1 rounded-lg border ${cls}">${idx + 1}. ${phaseLabels[ph]}</span>`;
+          }).join('');
+        };
+
+        const spawnParticles = (kind, count) => {
+          for (let i = 0; i < count; i++) {
+            if (kind === 'spark') {
+              sparks.push({
+                x: 205 + Math.random() * 70,
+                y: 120 + Math.random() * 15,
+                vx: (Math.random() - 0.5) * 3,
+                vy: -1.5 - Math.random() * 2.5,
+                life: 1
+              });
+            } else if (kind === 'puff') {
+              puffs.push({
+                x: 110,
+                y: 112 + (Math.random() - 0.5) * 14,
+                vx: 3.5 + Math.random() * 2.5,
+                vy: (Math.random() - 0.5) * 0.8,
+                r: 4 + Math.random() * 5,
+                life: 1
+              });
+            }
+          }
+        };
+
+        const updateControls = () => {
+          renderStepBadges();
+          const cur = phases[phaseIdx];
+          actionsEl.innerHTML = '';
+
+          if (!cur) return;
+
+          const makeBtn = (label, handler, active = true) => {
+            const b = document.createElement('button');
+            b.className = active
+              ? 'btn-nautical px-5 py-2.5 text-xs sm:text-sm'
+              : 'btn-nautical-secondary px-4 py-2 text-xs opacity-60';
+            b.textContent = label;
+            b.onclick = handler;
+            actionsEl.appendChild(b);
+          };
+
+          if (cur === 'rake') {
+            statusTxt.textContent = `Cần cào sạch ${ashLeft} đống tro xỉ còn kẹt dưới ghi lò!`;
+            makeBtn(`🧹 Cào tro xỉ (${3 - ashLeft}/3) [Space]`, doCurrentAction);
+          } else if (cur === 'shutter') {
+            statusTxt.textContent = 'Gió biển đang thổi mạnh! Hạ tấm chắn gió bảo vệ cửa lò.';
+            makeBtn('🛡️ Hạ tấm chắn gió biển [Space]', doCurrentAction);
+          } else if (cur === 'kindling') {
+            statusTxt.textContent = `Xếp đủ 3 bó dăm gỗ khô vào họng lò (${woodCount}/3).`;
+            makeBtn(`🪵 Xếp gỗ mồi (${woodCount}/3) [Space]`, doCurrentAction);
+          } else if (cur === 'coal') {
+            statusTxt.textContent = `Món ${recipe.name} cần xúc ${coalNeed} xẻng than đá (${coalCount}/${coalNeed}).`;
+            makeBtn(`🪨 Xúc than vào lò (${coalCount}/${coalNeed}) [Space]`, doCurrentAction);
+          } else if (cur === 'spark') {
+            statusTxt.textContent = 'Đánh đá lửa bén vào dăm gỗ mồi!';
+            makeBtn('🔥 Đánh lửa mồi [Space]', doCurrentAction);
+          } else if (cur === 'bellows') {
+            statusTxt.textContent = 'Kéo/Bơm ống bễ thổi oxy cho ngọn lửa bùng cháy 100%!';
+            makeBtn(`💨 Bơm ống bễ thổi lửa (${Math.round(bellowsHeat)}%) [Space]`, doCurrentAction);
+          }
+        };
+
+        const advancePhase = () => {
+          phaseIdx++;
+          if (phaseIdx >= phases.length && !doneFired) {
+            doneFired = true;
+            statusTxt.textContent = '🔥 Lò than đã cháy rực! Đặt nồi lên bếp...';
+            SoundEngine.playBell();
+            setTimeout(() => onDone(), 420);
+          } else {
+            updateControls();
+          }
+        };
+
+        function doCurrentAction() {
+          if (doneFired) return;
+          const cur = phases[phaseIdx];
+          if (cur === 'rake') {
+            ashLeft--;
+            SoundEngine.playCoal();
+            spawnParticles('puff', 4);
+            if (ashLeft <= 0) advancePhase();
+            else updateControls();
+          } else if (cur === 'shutter') {
+            shutterClosed = true;
+            SoundEngine.playTray();
+            advancePhase();
+          } else if (cur === 'kindling') {
+            woodCount++;
+            SoundEngine.playClick();
+            if (woodCount >= 3) advancePhase();
+            else updateControls();
+          } else if (cur === 'coal') {
+            coalCount++;
+            SoundEngine.playCoal();
+            if (coalCount >= coalNeed) advancePhase();
+            else updateControls();
+          } else if (cur === 'spark') {
+            ignited = true;
+            SoundEngine.playSpark();
+            spawnParticles('spark', 14);
+            advancePhase();
+          } else if (cur === 'bellows') {
+            SoundEngine.playBellows();
+            bellowsHeat = Math.min(100, bellowsHeat + 34);
+            spawnParticles('puff', 8);
+            spawnParticles('spark', 10);
+            heatBar.style.width = `${bellowsHeat}%`;
+            heatPct.textContent = `${Math.round(bellowsHeat)}%`;
+            if (bellowsHeat >= 100) advancePhase();
+            else updateControls();
+          }
+        }
+
+        const drawFrame = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Khung lò gang
+          ctx.fillStyle = '#1f242d';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#323846';
+          ctx.fillRect(60, 14, 360, 148);
+          ctx.strokeStyle = '#111827';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(60, 14, 360, 148);
+
+          // Họng lò bên trong
+          ctx.fillStyle = ignited ? '#2b1208' : '#14161b';
+          ctx.beginPath();
+          ctx.roundRect(145, 32, 190, 112, 16);
+          ctx.fill();
+          ctx.strokeStyle = '#4b5563';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          // Ghi lò sắt
+          ctx.strokeStyle = '#6b7280';
+          ctx.lineWidth = 4;
+          for (let gx = 165; gx <= 315; gx += 25) {
+            ctx.beginPath();
+            ctx.moveTo(gx, 134);
+            ctx.lineTo(gx, 144);
+            ctx.stroke();
+          }
+
+          // Nếu là lò gió biển & chưa đóng chắn gió
+          if (!shutterClosed) {
+            ctx.fillStyle = 'rgba(147, 197, 253, 0.25)';
+            ctx.fillRect(145, 32, 190, 112);
+            ctx.fillStyle = '#93c5fd';
+            ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('🌬️ Gió biển lùa mạnh! Chạm để hạ chắn gió', 240, 62);
+          } else if (condition === 'windy') {
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(145, 32, 190, 16);
+          }
+
+          // Đống tro xỉ cũ nếu chưa cào
+          if (ashLeft > 0) {
+            ctx.fillStyle = '#9ca3af';
+            for (let i = 0; i < ashLeft * 4; i++) {
+              ctx.beginPath();
+              ctx.arc(178 + (i * 17) % 125, 126 - (i % 2) * 8, 9, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Dăm gỗ mồi
+          if (woodCount > 0) {
+            ctx.fillStyle = '#b45309';
+            ctx.strokeStyle = '#78350f';
+            ctx.lineWidth = 2;
+            for (let w = 0; w < woodCount; w++) {
+              ctx.beginPath();
+              ctx.roundRect(175 + w * 24, 116 - (w % 2) * 5, 52, 10, 4);
+              ctx.fill();
+              ctx.stroke();
+            }
+          }
+
+          // Các cục than đá
+          if (coalCount > 0) {
+            for (let c = 0; c < coalCount * 4; c++) {
+              const cx = 175 + (c * 23) % 130;
+              const cy = 114 - Math.floor(c / 4) * 10;
+              ctx.fillStyle = ignited ? (bellowsHeat > 40 ? '#ea580c' : '#572214') : '#1f2937';
+              ctx.beginPath();
+              ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+              ctx.fill();
+              if (ignited) {
+                ctx.fillStyle = 'rgba(251, 146, 60, 0.7)';
+                ctx.beginPath();
+                ctx.arc(cx - 2, cy - 2, 3, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          // Ngọn lửa nếu đã đánh lửa
+          if (ignited) {
+            const t = performance.now() * 0.01;
+            const scale = 0.55 + (bellowsHeat / 100) * 0.85;
+            const flicker = Math.sin(t * 2.2) * 4;
+            ctx.save();
+            ctx.translate(240, 116);
+            ctx.scale(scale, scale);
+            // Quầng cam
+            ctx.fillStyle = 'rgba(249, 115, 22, 0.85)';
+            ctx.beginPath();
+            ctx.moveTo(-34, 0);
+            ctx.quadraticCurveTo(-20, -44 - flicker, 0, -64 - flicker);
+            ctx.quadraticCurveTo(22, -42 + flicker, 34, 0);
+            ctx.closePath();
+            ctx.fill();
+            // Lõi vàng sáng
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.moveTo(-16, 0);
+            ctx.quadraticCurveTo(-8, -28, 0, -40 - flicker * 0.5);
+            ctx.quadraticCurveTo(8, -26, 16, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Ống bễ thổi gió bên trái
+          ctx.fillStyle = '#78350f';
+          ctx.strokeStyle = '#c89b3c';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(76, 98);
+          ctx.lineTo(124, 108);
+          ctx.lineTo(124, 120);
+          ctx.lineTo(76, 130);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Hạt gió & tia lửa
+          puffs = puffs.filter(p => p.life > 0);
+          puffs.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life -= 0.05;
+            ctx.fillStyle = `rgba(224, 242, 254, ${p.life * 0.65})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          sparks = sparks.filter(s => s.life > 0);
+          sparks.forEach(s => {
+            s.x += s.vx;
+            s.y += s.vy;
+            s.life -= 0.04;
+            ctx.fillStyle = `rgba(253, 224, 71, ${s.life})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          if (!doneFired) rafId = requestAnimationFrame(drawFrame);
+        };
+
+        canvas.onclick = () => doCurrentAction();
+        const onKey = (e) => {
+          if (e.code === 'Space' || e.key === 'Enter' || e.key === '1' || e.key === '2' || e.key === '3') {
+            e.preventDefault();
+            doCurrentAction();
+          }
+        };
+        window.addEventListener('keydown', onKey);
+
+        updateControls();
+        rafId = requestAnimationFrame(drawFrame);
+
+        return () => {
+          doneFired = true;
+          cancelAnimationFrame(rafId);
+          window.removeEventListener('keydown', onKey);
+        };
+      },
+
+      runStep2B_CookManage(container, targetSec, difficulty) {
+        const recipe = Game.currentRecipe;
+        const profile = recipe.cookProfile;
+        const minT = profile.minTemp;
+        const maxT = profile.maxTemp;
+
+        document.getElementById('mg-title').textContent = `🍲 Bước 2B: Nấu & Điều tiết lửa - ${recipe.name}`;
+        document.getElementById('mg-desc').textContent = `Mục tiêu: ${profile.tempLabel}. Phối hợp Xúc than, Quạt bễ, Cửa hãm lửa và thực hiện thao tác đầu bếp đúng lúc!`;
+
+        let temp = minT + 4;
+        let fuel = 74;
+        let quality = 85;
+        let cookSec = 0;
+        let coalBurnBoost = 0;
+        let finished = false;
+        let stirTriggered = false;
+        let stirActive = false;
+        let stirGrace = 0;
+        let seasonTriggered = false;
+        let seasonDone = false;
+        let waveShake = 0;
+
+        // Xáo trộn 3 hũ gia vị
+        const spices = [profile.seasoning, ...profile.decoys]
+          .map(s => ({ ...s, isCorrect: s.id === profile.seasoning.id }))
+          .sort(() => Math.random() - 0.5);
+
+        const box = document.createElement('div');
+        box.className = 'w-full bg-[#2c1a12] text-[#f6ebd6] border-4 border-[#5e351e] rounded-2xl p-3.5 flex flex-col items-center gap-3';
+        box.innerHTML = `
+          <canvas id="cook-scene-canvas" width="460" height="118" class="mg-canvas max-w-[460px] bg-[#1a0f0a]"></canvas>
+          <div id="cook-msg" class="text-xs sm:text-sm font-bold text-green-400 text-center min-h-[20px]">✨ Lửa đã lên đều! Giữ kim trong vùng xanh nhé.</div>
+
+          <!-- Thanh nhiệt độ động theo từng món -->
+          <div class="w-full max-w-lg">
+            <div class="flex justify-between text-[11px] font-semibold mb-1 text-amber-200">
+              <span>❄️ Lửa yếu</span>
+              <span class="text-green-300 font-bold">Vùng chuẩn: ${minT}° – ${maxT}°</span>
+              <span>🔥 Quá nhiệt</span>
+            </div>
+            <div id="cook-track" class="w-full h-7 rounded-full border-[3px] border-[#3e2214] relative shadow-inner"
+                 style="background: linear-gradient(90deg, #3b82f6 0%, #3b82f6 ${minT - 2}%, #22c55e ${minT}%, #22c55e ${maxT}%, #ef4444 ${maxT + 2}%, #ef4444 100%);">
+              <div id="cook-needle" class="absolute top-1/2 -translate-y-1/2 w-3.5 h-8 bg-white border-2 border-black rounded shadow transition-none" style="left: ${temp}%"></div>
+            </div>
+          </div>
+
+          <!-- 3 Thanh trạng thái: Than / Độ chín / Chất lượng -->
+          <div class="grid grid-cols-3 gap-2 w-full max-w-lg text-[11px]">
+            <div class="bg-black/35 rounded-lg p-2 border border-white/10">
+              <div class="flex justify-between mb-1"><span>🪨 Than đá</span><span id="cook-fuel-txt" class="font-bold text-amber-300">74%</span></div>
+              <div class="w-full bg-black/50 h-2.5 rounded-full overflow-hidden"><div id="cook-fuel-bar" class="bg-amber-500 h-full" style="width: 74%"></div></div>
+            </div>
+            <div class="bg-black/35 rounded-lg p-2 border border-white/10">
+              <div class="flex justify-between mb-1"><span>🍲 Độ chín</span><span id="cook-pct" class="font-bold text-green-400">0%</span></div>
+              <div class="w-full bg-black/50 h-2.5 rounded-full overflow-hidden"><div id="cook-bar" class="bg-green-500 h-full" style="width: 0%"></div></div>
+            </div>
+            <div class="bg-black/35 rounded-lg p-2 border border-white/10">
+              <div class="flex justify-between mb-1"><span>⭐ Chất lượng</span><span id="cook-qual-txt" class="font-bold text-yellow-300">85%</span></div>
+              <div class="w-full bg-black/50 h-2.5 rounded-full overflow-hidden"><div id="cook-qual-bar" class="bg-yellow-400 h-full" style="width: 85%"></div></div>
+            </div>
+          </div>
+
+          <!-- Sự kiện Nêm gia vị (hiện khi đạt ~60%) -->
+          <div id="seasoning-panel" class="hidden w-full max-w-lg bg-amber-950/80 border-2 border-amber-400 rounded-xl p-2.5 text-center">
+            <div class="text-xs font-bold text-amber-200 mb-2">🌿 Món sắp chín! Hãy nêm đúng: <span class="text-yellow-300 underline">${profile.seasoning.emoji} ${profile.seasoning.name}</span></div>
+            <div id="seasoning-btns" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- 4 Công cụ điều chỉnh bếp -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full max-w-lg">
+            <button id="btn-coal" class="btn-nautical py-2 px-2 text-xs">🪨 Xúc than [1/Q]</button>
+            <button id="btn-bellows" class="btn-nautical py-2 px-2 text-xs">💨 Quạt bễ [Space]</button>
+            <button id="btn-damper" class="btn-nautical-secondary py-2 px-2 text-xs border-sky-400/50">🪟 Hãm gió [3/E]</button>
+            <button id="btn-chef-act" class="btn-nautical-secondary py-2 px-2 text-xs opacity-60">${profile.actionBtn} [4/W]</button>
+          </div>
+        `;
+        container.appendChild(box);
+
+        const sceneCanvas = box.querySelector('#cook-scene-canvas');
+        const sctx = sceneCanvas.getContext('2d');
+        const msg = box.querySelector('#cook-msg');
+        const needle = box.querySelector('#cook-needle');
+        const fuelTxt = box.querySelector('#cook-fuel-txt');
+        const fuelBar = box.querySelector('#cook-fuel-bar');
+        const cookPct = box.querySelector('#cook-pct');
+        const cookBar = box.querySelector('#cook-bar');
+        const qualTxt = box.querySelector('#cook-qual-txt');
+        const qualBar = box.querySelector('#cook-qual-bar');
+        const seasonPanel = box.querySelector('#seasoning-panel');
+        const seasonBtns = box.querySelector('#seasoning-btns');
+
+        const btnCoal = box.querySelector('#btn-coal');
+        const btnBellows = box.querySelector('#btn-bellows');
+        const btnDamper = box.querySelector('#btn-damper');
+        const btnChefAct = box.querySelector('#btn-chef-act');
+
+        // Render các hũ gia vị
+        spices.forEach(sp => {
+          const b = document.createElement('button');
+          b.className = 'btn-nautical-secondary py-2 px-2 text-xs flex items-center justify-center gap-1';
+          b.innerHTML = `<span class="text-base">${sp.emoji}</span><span>${sp.name}</span>`;
+          b.onclick = () => {
+            if (finished || seasonDone) return;
+            if (sp.isCorrect) {
+              SoundEngine.playSelectRight();
+              seasonDone = true;
+              quality = Math.min(100, quality + 8);
+              Game.score += 10;
+              Game.updateUI();
+              seasonPanel.innerHTML = `<div class="text-xs font-bold text-green-300 py-1">✅ Đã nêm ${sp.emoji} ${sp.name} chuẩn vị Pháp! (+10 điểm)</div>`;
+            } else {
+              SoundEngine.playError();
+              b.classList.add('shake');
+              quality = Math.max(40, quality - 4);
+              setTimeout(() => b.classList.remove('shake'), 380);
+            }
+          };
+          seasonBtns.appendChild(b);
+        });
+
+        const doCoal = () => {
+          if (finished) return;
+          if (fuel >= 96) {
+            SoundEngine.playClick();
+            msg.textContent = '🪨 Lò đã đầy than rồi!';
+            return;
+          }
+          SoundEngine.playCoal();
+          fuel = Math.min(100, fuel + 28);
+          coalBurnBoost = 1.1; // Bắt lửa cháy dần trong 1.1 giây
+        };
+
+        const doBellows = () => {
+          if (finished) return;
+          if (fuel <= 5) {
+            SoundEngine.playError();
+            msg.textContent = '⚠️ Hết than rồi! Phải xúc thêm than trước!';
+            return;
+          }
+          SoundEngine.playBellows();
+          fuel = Math.max(0, fuel - 5);
+          temp = Math.min(96, temp + 12.5);
+        };
+
+        const doDamper = () => {
+          if (finished) return;
+          SoundEngine.playStir();
+          coalBurnBoost = 0;
+          temp = Math.max(8, temp - 14);
+        };
+
+        const doChefAct = () => {
+          if (finished) return;
+          SoundEngine.playStir();
+          if (stirActive) {
+            stirActive = false;
+            quality = Math.min(100, quality + 6);
+            Game.score += 5;
+            Game.updateUI();
+            btnChefAct.className = 'btn-nautical-secondary py-2 px-2 text-xs opacity-60';
+            msg.textContent = '✨ Thao tác khéo léo! (+5 điểm & tăng chất lượng)';
+            msg.className = 'text-xs sm:text-sm font-bold text-green-400 text-center min-h-[20px]';
+          } else {
+            // Khuấy nhẹ giúp giảm nhiệt chút xíu nếu đang nóng
+            if (temp > maxT) temp = Math.max(minT, temp - 4);
+          }
+        };
+
+        btnCoal.onclick = doCoal;
+        btnBellows.onclick = doBellows;
+        btnDamper.onclick = doDamper;
+        btnChefAct.onclick = doChefAct;
+
+        const onKey = (e) => {
+          if (finished) return;
+          const k = e.key.toLowerCase();
+          if (k === '1' || k === 'q') { e.preventDefault(); doCoal(); }
+          else if (e.code === 'Space' || k === '2') { e.preventDefault(); doBellows(); }
+          else if (k === '3' || k === 'e') { e.preventDefault(); doDamper(); }
+          else if (k === '4' || k === 'w') { e.preventDefault(); doChefAct(); }
+        };
+        window.addEventListener('keydown', onKey);
+
+        const drawCookScene = () => {
+          sctx.clearRect(0, 0, sceneCanvas.width, sceneCanvas.height);
+          sctx.fillStyle = '#1f130d';
+          sctx.fillRect(0, 0, sceneCanvas.width, sceneCanvas.height);
+
+          // Bề mặt lò gang
+          sctx.fillStyle = '#334155';
+          sctx.fillRect(0, 86, sceneCanvas.width, 32);
+
+          // Than & lửa dưới đáy nồi
+          const flameNorm = Math.max(0.15, temp / 100);
+          sctx.fillStyle = fuel > 15 ? '#c2410c' : '#374151';
+          sctx.fillRect(155, 86, 150, 14);
+          if (fuel > 5) {
+            const flick = Math.sin(performance.now() * 0.018) * 4;
+            sctx.fillStyle = temp > maxT ? '#ef4444' : '#f97316';
+            sctx.beginPath();
+            sctx.ellipse(230, 84, 52 * flameNorm, 16 * flameNorm + flick * 0.3, 0, Math.PI, 0);
+            sctx.fill();
+            sctx.fillStyle = '#fde047';
+            sctx.beginPath();
+            sctx.ellipse(230, 86, 28 * flameNorm, 9 * flameNorm, 0, Math.PI, 0);
+            sctx.fill();
+          }
+
+          // Nồi / Chảo đặt trên bếp (lắc theo sóng)
+          sctx.save();
+          sctx.translate(230, 62);
+          sctx.rotate(Math.sin(performance.now() * 0.007) * waveShake);
+          sctx.fillStyle = '#64748b';
+          sctx.strokeStyle = '#cbd5e1';
+          sctx.lineWidth = 2.5;
+          sctx.beginPath();
+          sctx.roundRect(-48, -22, 96, 40, 10);
+          sctx.fill();
+          sctx.stroke();
+
+          // Quai nồi
+          sctx.strokeStyle = '#94a3b8';
+          sctx.lineWidth = 4;
+          sctx.beginPath();
+          sctx.moveTo(-56, -8); sctx.lineTo(-48, -8);
+          sctx.moveTo(48, -8); sctx.lineTo(56, -8);
+          sctx.stroke();
+
+          sctx.font = '26px serif';
+          sctx.textAlign = 'center';
+          sctx.fillText(recipe.icon, 0, 6);
+
+          // Hơi nóng hoặc khói
+          if (temp >= minT && temp <= maxT) {
+            sctx.fillStyle = 'rgba(255,255,255,0.55)';
+            const by = -32 - ((performance.now() * 0.025) % 18);
+            sctx.beginPath();
+            sctx.arc(-14, by, 4, 0, Math.PI * 2);
+            sctx.arc(14, by - 5, 5, 0, Math.PI * 2);
+            sctx.fill();
+          } else if (temp > maxT) {
+            sctx.fillStyle = 'rgba(156,163,175,0.7)';
+            const sy = -32 - ((performance.now() * 0.03) % 20);
+            sctx.beginPath();
+            sctx.arc(-10, sy, 6, 0, Math.PI * 2);
+            sctx.arc(12, sy - 6, 7, 0, Math.PI * 2);
+            sctx.fill();
+          }
+          sctx.restore();
+        };
+
+        const timer = setInterval(() => {
+          if (finished) return;
+
+          // Giảm nhiên liệu & cập nhật nhiệt
+          const burnStep = 0.11 + (temp > maxT ? 0.06 : 0) + difficulty * 0.025;
+          fuel = Math.max(0, fuel - burnStep);
+
+          let tempDelta = -(0.46 + difficulty * 0.14);
+          if (fuel <= 8) tempDelta -= 0.7;
+          if (coalBurnBoost > 0) {
+            tempDelta += 0.9;
+            coalBurnBoost = Math.max(0, coalBurnBoost - 0.05);
+          }
+          temp = Math.max(5, Math.min(98, temp + tempDelta));
+
+          const rawPct = (cookSec / targetSec) * 100;
+
+          // Kích hoạt sự kiện 1: Khuấy / Sóng biển (~28%)
+          if (!stirTriggered && rawPct >= 28) {
+            stirTriggered = true;
+            stirActive = true;
+            stirGrace = 1.4;
+            btnChefAct.className = 'btn-nautical py-2 px-2 text-xs animate-pulse border-yellow-300';
+          }
+
+          // Kích hoạt sự kiện 2: Nêm gia vị (~58%)
+          if (!seasonTriggered && rawPct >= 58) {
+            seasonTriggered = true;
+            seasonPanel.classList.remove('hidden');
+            SoundEngine.playClick();
+          }
+
+          waveShake = stirActive ? 0.08 * difficulty : 0.015 * difficulty;
+
+          // Tính tiến trình nấu & chất lượng
+          const inGreen = temp >= minT && temp <= maxT;
+          if (inGreen) {
+            const speedMult = stirActive ? 0.45 : 1.0;
+            cookSec += 0.05 * speedMult;
+            quality = Math.min(100, quality + 0.08);
+          } else if (temp > maxT) {
+            quality = Math.max(40, quality - 0.35);
+          }
+
+          if (stirActive) {
+            if (stirGrace > 0) stirGrace -= 0.05;
+            else quality = Math.max(40, quality - 0.25);
+          }
+
+          // Giữ ở 99% nếu chưa thực hiện xong các tác vụ đầu bếp
+          let displayPct = Math.min(100, Math.round((cookSec / targetSec) * 100));
+          if (displayPct >= 99 && (stirActive || !seasonDone)) {
+            cookSec = targetSec * 0.98;
+            displayPct = 99;
+          }
+
+          // Cập nhật UI
+          needle.style.left = `calc(${temp}% - 7px)`;
+          fuelTxt.textContent = `${Math.round(fuel)}%`;
+          fuelBar.style.width = `${fuel}%`;
+          cookPct.textContent = `${displayPct}%`;
+          cookBar.style.width = `${displayPct}%`;
+          qualTxt.textContent = `${Math.round(quality)}%`;
+          qualBar.style.width = `${quality}%`;
+
+          if (stirActive) {
+            msg.textContent = `⚠️ ${profile.actionAlert}`;
+            msg.className = 'text-xs sm:text-sm font-bold text-amber-300 text-center min-h-[20px]';
+          } else if (displayPct === 99 && !seasonDone) {
+            msg.textContent = `🌿 Hãy chọn đúng gia vị ${profile.seasoning.emoji} ${profile.seasoning.name} để hoàn tất!`;
+            msg.className = 'text-xs sm:text-sm font-bold text-amber-300 text-center min-h-[20px]';
+          } else if (fuel <= 12) {
+            msg.textContent = '🪨 Sắp hết than rồi! Nhấn [Xúc than] ngay!';
+            msg.className = 'text-xs sm:text-sm font-bold text-orange-300 text-center min-h-[20px]';
+          } else if (inGreen) {
+            msg.textContent = '✨ Nhiệt độ lý tưởng! Món đang chín thơm lừng!';
+            msg.className = 'text-xs sm:text-sm font-bold text-green-400 text-center min-h-[20px]';
+          } else if (temp < minT) {
+            msg.textContent = '❄️ Lửa hơi yếu! Bơm ống bễ hoặc xúc thêm than!';
+            msg.className = 'text-xs sm:text-sm font-bold text-blue-300 text-center min-h-[20px]';
+          } else {
+            msg.textContent = '🔥 Lửa quá to dễ khét! Nhấn [Hãm gió] ngay!';
+            msg.className = 'text-xs sm:text-sm font-bold text-red-400 text-center min-h-[20px]';
+          }
+
+          drawCookScene();
+
+          if (cookSec >= targetSec && !stirActive && seasonDone) {
+            finished = true;
+            clearInterval(timer);
+            const finalQual = Math.round(quality);
+            const bonus = finalQual >= 85 ? 15 : (finalQual >= 65 ? 5 : 0);
+            const label = finalQual >= 85 ? '🌟 Món chín chuẩn vị thượng hạng!' : '🔥 Món đã chín thơm lừng!';
+            this.close();
+            Game.onCookFinished(bonus, label);
+          }
+        }, 50);
+
+        return () => {
+          finished = true;
+          clearInterval(timer);
+          window.removeEventListener('keydown', onKey);
+        };
+      },
+
+      /* ---------------------------------------------------------
+         BƯỚC 3: SẮP XẾP ĐỒ ĂN RA KHAY & CÂN BẰNG SÓNG BIỂN
+         --------------------------------------------------------- */
+      runStep3_PlatingTray(container) {
+        let disposed = false;
+        let subCleanup = () => {};
+
+        const switchSub = (fn) => {
+          if (disposed) return;
+          subCleanup();
+          container.innerHTML = '';
+          subCleanup = fn() || (() => {});
+        };
+
+        subCleanup = this.runStep3A_ArrangeTray(container, (mistakes) => {
+          switchSub(() => this.runStep3B_BalanceTray(container, mistakes));
+        });
+
+        return () => {
+          disposed = true;
+          subCleanup();
+        };
+      },
+
+      runStep3A_ArrangeTray(container, onArranged) {
+        const recipe = Game.currentRecipe;
+        const tp = recipe.trayProfile;
+        const needRubberMat = Game.stageIdx >= 1;
+        const requiredMatId = needRubberMat ? 'rubber_mat' : 'linen_mat';
+        const decoyMatId = needRubberMat ? 'linen_mat' : 'rubber_mat';
+
+        document.getElementById('mg-title').textContent = `🍽️ Bước 3A: Sắp xếp đồ ăn lên khay - ${recipe.name}`;
+        document.getElementById('mg-desc').textContent = 'Kéo thả hoặc chạm chọn vật phẩm ở dưới rồi chạm vào đúng vị trí trên khay đồng theo chuẩn bàn ăn Pháp!';
+
+        const requiredSlots = {
+          mat: requiredMatId,
+          dish: tp.vesselId,
+          cutlery_left: tp.leftItemId,
+          cutlery_right: tp.rightItemId,
+          side: tp.sideItemId,
+          garnish: tp.garnishId
+        };
+
+        // Tạo khay vật phẩm gồm 6 món đúng + 4 món gây nhiễu
+        const decoyVessels = ['bowl', 'oval_plate', 'round_plate'].filter(id => id !== tp.vesselId);
+        const rackIds = [
+          requiredMatId, decoyMatId,
+          tp.vesselId, ...decoyVessels,
+          tp.leftItemId, tp.rightItemId,
+          tp.sideItemId, tp.garnishId, tp.forbiddenId
+        ].sort(() => Math.random() - 0.5);
+
+        const placed = {
+          mat: null,
+          dish: null,
+          cutlery_left: null,
+          cutlery_right: null,
+          side: null,
+          garnish: null
+        };
+        let selectedItemId = null;
+        let mistakes = 0;
+        let dragGhost = null;
+        let dragInfo = null;
+        let hoverSlot = null;
+        let finished = false;
+
+        const slotPositions = {
+          mat:           { x: 260, y: 132, label: '1. Lớp lót' },
+          dish:          { x: 260, y: 132, label: '2. Bát/Đĩa chính' },
+          cutlery_left:  { x: 116, y: 142, label: 'Bên Trái' },
+          cutlery_right: { x: 404, y: 142, label: 'Bên Phải' },
+          side:          { x: 400, y: 50,  label: 'Món kèm' },
+          garnish:       { x: 260, y: 132, label: 'Trang trí lên món' }
+        };
+
+        const box = document.createElement('div');
+        box.className = 'w-full flex flex-col items-center gap-2.5';
+        box.innerHTML = `
+          <div class="w-full bg-[#fff9ec] border-2 border-[#c89b3c] rounded-xl px-3 py-2 text-xs text-[#3b2012]">
+            <div class="font-bold text-[#1b344d]">📝 Yêu cầu Bồi Bàn (${needRubberMat ? 'Sóng lớn: nhớ dùng đệm chống trượt!' : 'Chặng biển êm: dùng khăn vải lanh'}):</div>
+            <div class="mt-0.5">${tp.waiterNote}</div>
+          </div>
+          <div id="tray-feedback" class="text-xs font-bold text-[#1b344d] min-h-[18px] text-center">
+            Hãy đặt lớp lót khay trước tiên, sau đó chọn bát đĩa & dao nĩa chuẩn trái-phải!
+          </div>
+          <canvas id="tray-canvas" width="520" height="250" class="mg-canvas max-w-[520px] bg-[#3b2012] cursor-pointer"></canvas>
+          <div class="w-full">
+            <div class="flex justify-between text-[11px] font-bold text-[#5e351e] mb-1">
+              <span>🧺 Kho dụng cụ & đồ ăn kèm (Kéo thả hoặc Chạm chọn):</span>
+              <span id="tray-progress-txt">0/6 mục</span>
+            </div>
+            <div id="tray-rack" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 w-full"></div>
+          </div>
+        `;
+        container.appendChild(box);
+
+        const canvas = box.querySelector('#tray-canvas');
+        const ctx = canvas.getContext('2d');
+        const feedbackEl = box.querySelector('#tray-feedback');
+        const progressTxt = box.querySelector('#tray-progress-txt');
+        const rackEl = box.querySelector('#tray-rack');
+
+        const setFeedback = (txt, isError = false) => {
+          feedbackEl.textContent = txt;
+          feedbackEl.className = `text-xs font-bold min-h-[18px] text-center ${isError ? 'text-red-600' : 'text-[#1b344d]'}`;
+        };
+
+        const drawTrayCanvas = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Bàn gỗ
+          ctx.fillStyle = '#4e2c18';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Khay đồng thau lớn ở giữa
+          ctx.fillStyle = '#d4a33b';
+          ctx.strokeStyle = '#785012';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.roundRect(54, 18, 412, 214, 22);
+          ctx.fill();
+          ctx.stroke();
+
+          // Lòng khay ánh kim
+          ctx.fillStyle = '#e7c16a';
+          ctx.strokeStyle = '#926218';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(66, 28, 388, 194, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          // Tay cầm hai bên khay
+          ctx.strokeStyle = '#5c3d0c';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(54, 125, 16, Math.PI * 0.5, Math.PI * 1.5);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(466, 125, 16, -Math.PI * 0.5, Math.PI * 0.5);
+          ctx.stroke();
+
+          // 1. Vẽ khung/vật phẩm lớp lót (mat)
+          if (!placed.mat) {
+            ctx.save();
+            ctx.strokeStyle = hoverSlot === 'mat' ? '#b45309' : 'rgba(92, 61, 12, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 5]);
+            ctx.strokeRect(165, 64, 190, 132);
+            ctx.fillStyle = '#5c3d0c';
+            ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('1. Đặt lớp lót tại đây', 260, 134);
+            ctx.restore();
+          } else if (placed.mat === 'linen_mat') {
+            ctx.fillStyle = '#fdfbf7';
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(165, 64, 190, 132, 8);
+            ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.setLineDash([4, 4]);
+            ctx.strokeRect(172, 71, 176, 118);
+            ctx.setLineDash([]);
+          } else {
+            ctx.fillStyle = '#6b4423';
+            ctx.strokeStyle = '#3b2012';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(165, 64, 190, 132, 10);
+            ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+            for (let gx = 180; gx < 350; gx += 18) {
+              ctx.beginPath(); ctx.moveTo(gx, 70); ctx.lineTo(gx, 190); ctx.stroke();
+            }
+          }
+
+          // 2. Vẽ khung Trái & Phải (dao nĩa)
+          const drawSideSlot = (slotKey, x, label) => {
+            if (!placed[slotKey]) {
+              ctx.save();
+              ctx.strokeStyle = hoverSlot === slotKey ? '#b45309' : 'rgba(92, 61, 12, 0.45)';
+              ctx.lineWidth = 2;
+              ctx.setLineDash([5, 4]);
+              ctx.beginPath();
+              ctx.roundRect(x - 28, 90, 56, 108, 12);
+              ctx.stroke();
+              ctx.fillStyle = '#5c3d0c';
+              ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(label, x, 148);
+              ctx.restore();
+            } else {
+              const item = TRAY_ITEMS_CATALOG[placed[slotKey]];
+              ctx.fillStyle = 'rgba(255, 250, 240, 0.72)';
+              ctx.strokeStyle = '#b45309';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.roundRect(x - 24, 94, 48, 100, 10);
+              ctx.fill(); ctx.stroke();
+              ctx.font = '32px serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(item.emoji, x, 152);
+            }
+          };
+          drawSideSlot('cutlery_left', 116, 'Trái');
+          drawSideSlot('cutlery_right', 404, 'Phải');
+
+          // 3. Vẽ khung Món kèm (side)
+          if (!placed.side) {
+            ctx.save();
+            ctx.strokeStyle = hoverSlot === 'side' ? '#b45309' : 'rgba(92, 61, 12, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.arc(400, 52, 22, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = '#5c3d0c';
+            ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Món kèm', 400, 56);
+            ctx.restore();
+          } else {
+            const sideItem = TRAY_ITEMS_CATALOG[placed.side];
+            ctx.fillStyle = '#fffdf7';
+            ctx.strokeStyle = '#c89b3c';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(400, 52, 21, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+            ctx.font = '22px serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(sideItem.emoji, 400, 59);
+          }
+
+          // 4. Vẽ Bát / Đĩa chính
+          if (!placed.dish) {
+            if (placed.mat) {
+              ctx.save();
+              ctx.strokeStyle = hoverSlot === 'dish' ? '#b45309' : '#92400e';
+              ctx.lineWidth = 2.5;
+              ctx.setLineDash([6, 4]);
+              ctx.beginPath();
+              ctx.arc(260, 132, 48, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.fillStyle = '#78350f';
+              ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText('2. Bát / Đĩa', 260, 136);
+              ctx.restore();
+            }
+          } else {
+            ctx.save();
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            if (placed.dish === 'oval_plate') {
+              ctx.ellipse(260, 132, 68, 46, 0, 0, Math.PI * 2);
+            } else if (placed.dish === 'bowl') {
+              ctx.arc(260, 132, 48, 0, Math.PI * 2);
+            } else {
+              ctx.arc(260, 132, 54, 0, Math.PI * 2);
+            }
+            ctx.fill();
+            ctx.stroke();
+
+            // Vẽ món ăn bên trong đĩa/bát
+            ctx.font = '38px serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(recipe.icon, 260, 144);
+
+            // Vẽ trang trí nếu đã rắc lên
+            if (placed.garnish) {
+              const gItem = TRAY_ITEMS_CATALOG[placed.garnish];
+              ctx.font = '22px serif';
+              ctx.fillText(gItem.emoji, 286, 114);
+            } else {
+              ctx.strokeStyle = hoverSlot === 'garnish' ? '#16a34a' : 'rgba(22, 163, 74, 0.55)';
+              ctx.lineWidth = 2;
+              ctx.setLineDash([4, 4]);
+              ctx.beginPath();
+              ctx.arc(260, 132, 58, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        };
+
+        const renderRack = () => {
+          rackEl.innerHTML = '';
+          const doneCount = Object.values(placed).filter(Boolean).length;
+          progressTxt.textContent = `${doneCount}/6 mục`;
+
+          rackIds.forEach(itemId => {
+            const item = TRAY_ITEMS_CATALOG[itemId];
+            const isPlaced = Object.values(placed).includes(itemId);
+            const isSelected = selectedItemId === itemId;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = isPlaced;
+            btn.className = `tray-rack-item p-2 rounded-xl border-2 text-center flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
+              isPlaced
+                ? 'placed bg-[#e6d3b1] border-[#b38327]/40'
+                : (isSelected ? 'selected border-amber-600' : 'bg-[#fffdf7] border-[#c89b3c] text-[#2a1d14]')
+            }`;
+            btn.innerHTML = `
+              <span class="text-2xl leading-none">${item.emoji}</span>
+              <span class="text-[10px] font-bold leading-tight mt-0.5">${item.name}</span>
+            `;
+
+            btn.onpointerdown = (e) => {
+              if (isPlaced || finished) return;
+              e.preventDefault();
+              const startX = e.clientX;
+              const startY = e.clientY;
+              let moved = false;
+
+              dragInfo = { itemId, startX, startY };
+
+              const onMove = (ev) => {
+                const dist = Math.hypot(ev.clientX - startX, ev.clientY - startY);
+                if (dist > 8 && !moved) {
+                  moved = true;
+                  selectedItemId = itemId;
+                  renderRack();
+                  dragGhost = document.createElement('div');
+                  dragGhost.className = 'fixed z-[80] pointer-events-none bg-[#fff9ec] border-2 border-amber-600 rounded-xl px-3 py-1.5 shadow-2xl flex items-center gap-1.5 text-xs font-bold text-[#1b344d]';
+                  dragGhost.innerHTML = `<span class="text-xl">${item.emoji}</span><span>${item.name}</span>`;
+                  document.body.appendChild(dragGhost);
+                }
+                if (dragGhost) {
+                  dragGhost.style.left = `${ev.clientX - 45}px`;
+                  dragGhost.style.top = `${ev.clientY - 24}px`;
+                  const pos = getCanvasPos(ev.clientX, ev.clientY);
+                  hoverSlot = pos ? detectSlotAt(pos.x, pos.y, itemId) : null;
+                  drawTrayCanvas();
+                }
+              };
+
+              const onUp = (ev) => {
+                window.removeEventListener('pointermove', onMove);
+                window.removeEventListener('pointerup', onUp);
+                window.removeEventListener('pointercancel', onCancel);
+                if (dragGhost) {
+                  dragGhost.remove();
+                  dragGhost = null;
+                }
+                if (moved) {
+                  const pos = getCanvasPos(ev.clientX, ev.clientY);
+                  hoverSlot = null;
+                  if (pos) {
+                    const targetSlot = detectSlotAt(pos.x, pos.y, itemId);
+                    tryPlaceItem(itemId, targetSlot);
+                  } else {
+                    drawTrayCanvas();
+                  }
+                } else {
+                  // Click thuần -> Chọn vật phẩm
+                  selectedItemId = (selectedItemId === itemId) ? null : itemId;
+                  if (selectedItemId) {
+                    SoundEngine.playClick();
+                    setFeedback(`Đã chọn ${item.emoji} ${item.name} — hãy chạm vào ô tương ứng trên khay đồng!`);
+                  }
+                  renderRack();
+                }
+                dragInfo = null;
+              };
+
+              const onCancel = () => {
+                window.removeEventListener('pointermove', onMove);
+                window.removeEventListener('pointerup', onUp);
+                window.removeEventListener('pointercancel', onCancel);
+                if (dragGhost) {
+                  dragGhost.remove();
+                  dragGhost = null;
+                }
+                hoverSlot = null;
+                dragInfo = null;
+                drawTrayCanvas();
+              };
+
+              window.addEventListener('pointermove', onMove);
+              window.addEventListener('pointerup', onUp);
+              window.addEventListener('pointercancel', onCancel);
+            };
+
+            rackEl.appendChild(btn);
+          });
+        };
+
+        const getCanvasPos = (clientX, clientY) => {
+          const rect = canvas.getBoundingClientRect();
+          if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+          return {
+            x: (clientX - rect.left) * (canvas.width / rect.width),
+            y: (clientY - rect.top) * (canvas.height / rect.height)
+          };
+        };
+
+        const detectSlotAt = (x, y, itemId) => {
+          if (x < 165) return 'cutlery_left';
+          if (x > 335 && y < 84) return 'side';
+          if (x > 350) return 'cutlery_right';
+          // Khu vực giữa khay: suy luận theo thứ tự tự nhiên & loại vật phẩm
+          const item = TRAY_ITEMS_CATALOG[itemId];
+          if (item && item.slot === 'mat') return 'mat';
+          if (item && item.slot === 'dish') return 'dish';
+          if (item && item.slot === 'garnish') return 'garnish';
+          if (!placed.mat) return 'mat';
+          if (!placed.dish) return 'dish';
+          return 'garnish';
+        };
+
+        const tryPlaceItem = (itemId, targetSlot) => {
+          if (finished || !targetSlot) return;
+          const item = TRAY_ITEMS_CATALOG[itemId];
+
+          // Kiểm tra đặt vào sai vùng trái/phải/món kèm
+          if (item.slot === 'cutlery_left' && targetSlot === 'cutlery_right') {
+            SoundEngine.playError(); mistakes++;
+            setFeedback('⚠️ Quy chuẩn bàn ăn Pháp: Nĩa & khăn ăn đặt bên TRÁI đĩa!', true);
+            return;
+          }
+          if (item.slot === 'cutlery_right' && targetSlot === 'cutlery_left') {
+            SoundEngine.playError(); mistakes++;
+            setFeedback('⚠️ Quy chuẩn bàn ăn Pháp: Thìa & dao ăn đặt bên PHẢI đĩa!', true);
+            return;
+          }
+          if (item.slot !== targetSlot) {
+            SoundEngine.playError(); mistakes++;
+            setFeedback(`⚠️ ${item.name} không đặt ở ô "${slotPositions[targetSlot].label}"!`, true);
+            return;
+          }
+
+          // Kiểm tra thứ tự logic: phải có lớp lót trước khi đặt đĩa; phải có đĩa trước khi trang trí
+          if (targetSlot === 'dish' && !placed.mat) {
+            SoundEngine.playError(); mistakes++;
+            setFeedback('⚠️ Hãy đặt lớp lót (khăn / đệm chống trượt) lên khay trước khi đặt đồ nóng!', true);
+            return;
+          }
+          if (targetSlot === 'garnish' && !placed.dish) {
+            SoundEngine.playError(); mistakes++;
+            setFeedback('⚠️ Hãy đặt bát/đĩa món ăn lên khay trước khi rắc trang trí!', true);
+            return;
+          }
+
+          // Kiểm tra đúng vật phẩm theo yêu cầu món ăn & chặng
+          if (requiredSlots[targetSlot] !== itemId) {
+            SoundEngine.playError(); mistakes++;
+            if (itemId === tp.forbiddenId) {
+              setFeedback(`❌ Bồi bàn dặn KHÔNG dùng ${item.name} cho món này!`, true);
+            } else if (item.slot === 'mat') {
+              setFeedback(`❌ ${needRubberMat ? 'Sóng đang rất lớn, phải dùng Đệm chống trượt!' : 'Biển đang êm, chỉ cần Khăn lót vải lanh!'}`, true);
+            } else {
+              setFeedback(`❌ ${item.name} không phù hợp với yêu cầu của ${recipe.name}!`, true);
+            }
+            return;
+          }
+
+          // Thành công!
+          placed[targetSlot] = itemId;
+          selectedItemId = null;
+          SoundEngine.playTray();
+          setFeedback(`✅ Tuyệt vời! Đã xếp ${item.emoji} ${item.name} vào khay.`);
+          drawTrayCanvas();
+          renderRack();
+
+          if (Object.values(placed).every(Boolean)) {
+            finished = true;
+            setFeedback('✨ Đã xếp hoàn chỉnh toàn bộ khay! Chuẩn bị đậy lồng bàn...');
+            setTimeout(() => onArranged(mistakes), 450);
+          }
+        };
+
+        canvas.onclick = (e) => {
+          if (finished || !selectedItemId) {
+            if (!selectedItemId && !finished) setFeedback('💡 Hãy chọn 1 vật phẩm ở khay bên dưới trước!', true);
+            return;
+          }
+          const pos = getCanvasPos(e.clientX, e.clientY);
+          if (!pos) return;
+          const slot = detectSlotAt(pos.x, pos.y, selectedItemId);
+          tryPlaceItem(selectedItemId, slot);
+        };
+
+        drawTrayCanvas();
+        renderRack();
+
+        return () => {
+          finished = true;
+          if (dragGhost) dragGhost.remove();
+        };
+      },
+
+      runStep3B_BalanceTray(container, mistakesFrom3A) {
+        const recipe = Game.currentRecipe;
+        const stage = STAGES[Game.stageIdx];
+        const targetSec = 2.4 + Game.stageIdx * 0.45;
+
+        document.getElementById('mg-title').textContent = `🛎️ Bước 3B: Đậy lồng bàn & Giữ thăng bằng khay`;
+        document.getElementById('mg-desc').textContent = 'Đậy lồng bàn bạc giữ ấm, sau đó dùng phím A/D (hoặc nút Trái/Phải) giữ khay thăng bằng qua sóng biển!';
+
+        let clocheClosed = false;
+        let tilt = 0;
+        let balSec = 0;
+        let balanceMistakeTicks = 0;
+        let finished = false;
+        let pushDir = 0;
+
+        const box = document.createElement('div');
+        box.className = 'w-full bg-[#fff9ec] border-2 border-[#c89b3c] rounded-2xl p-4 flex flex-col items-center gap-3';
+        box.innerHTML = `
+          <canvas id="tray-bal-canvas" width="460" height="145" class="mg-canvas max-w-[460px] bg-[#1b344d]"></canvas>
+          <div id="bal-status" class="text-xs sm:text-sm font-bold text-[#1b344d] text-center">Nhấn nút bên dưới để đậy lồng bàn bạc giữ nóng món ăn!</div>
+          <button id="btn-cloche" class="btn-nautical px-6 py-2.5 text-sm">🛎️ Đậy lồng bàn bạc giữ nhiệt</button>
+          <div id="bal-controls" class="hidden w-full max-w-md flex flex-col items-center gap-2.5">
+            <div class="w-full">
+              <div class="flex justify-between text-[11px] font-bold text-[#5e351e] mb-1">
+                <span>Tiến độ giữ thăng bằng</span>
+                <span id="bal-pct" class="text-green-700">0%</span>
+              </div>
+              <div class="w-full bg-[#e6d3b1] h-3.5 rounded-full overflow-hidden border border-[#c89b3c]">
+                <div id="bal-bar" class="bg-green-600 h-full transition-all" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="flex gap-3 w-full">
+              <button id="btn-tilt-left" class="btn-nautical-secondary flex-1 py-2.5 text-sm">⬅️ Nghiêng Trái (A)</button>
+              <button id="btn-tilt-right" class="btn-nautical-secondary flex-1 py-2.5 text-sm">Nghiêng Phải (D) ➡️</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(box);
+
+        const canvas = box.querySelector('#tray-bal-canvas');
+        const ctx = canvas.getContext('2d');
+        const statusEl = box.querySelector('#bal-status');
+        const btnCloche = box.querySelector('#btn-cloche');
+        const balControls = box.querySelector('#bal-controls');
+        const balPct = box.querySelector('#bal-pct');
+        const balBar = box.querySelector('#bal-bar');
+        const btnLeft = box.querySelector('#btn-tilt-left');
+        const btnRight = box.querySelector('#btn-tilt-right');
+
+        btnCloche.onclick = () => {
+          if (clocheClosed) return;
+          clocheClosed = true;
+          SoundEngine.playCloche();
+          btnCloche.classList.add('hidden');
+          balControls.classList.remove('hidden');
+          statusEl.textContent = '🌊 Giữ khay nằm trong vùng xanh ở giữa! Dùng A / D hoặc nút bên dưới.';
+        };
+
+        const bindHold = (btn, dir) => {
+          const on = (e) => { e.preventDefault(); pushDir = dir; };
+          const off = () => { if (pushDir === dir) pushDir = 0; };
+          btn.addEventListener('pointerdown', on);
+          btn.addEventListener('pointerup', off);
+          btn.addEventListener('pointerleave', off);
+        };
+        bindHold(btnLeft, -1);
+        bindHold(btnRight, 1);
+
+        const onKeyDown = (e) => {
+          if (!clocheClosed || finished) return;
+          const k = e.key.toLowerCase();
+          if (k === 'a' || e.key === 'ArrowLeft') { e.preventDefault(); pushDir = -1; }
+          if (k === 'd' || e.key === 'ArrowRight') { e.preventDefault(); pushDir = 1; }
+        };
+        const onKeyUp = (e) => {
+          const k = e.key.toLowerCase();
+          if ((k === 'a' || e.key === 'ArrowLeft') && pushDir === -1) pushDir = 0;
+          if ((k === 'd' || e.key === 'ArrowRight') && pushDir === 1) pushDir = 0;
+        };
+        window.addEventListener('keydown', onKeyDown);
+        window.addEventListener('keyup', onKeyUp);
+
+        let waveTime = 0;
+        const timer = setInterval(() => {
+          if (finished) return;
+          waveTime += 0.05;
+
+          if (clocheClosed) {
+            const waveForce = Math.sin(waveTime * (1.8 + Game.stageIdx * 0.45)) * (0.65 * stage.wavePower);
+            tilt += waveForce + pushDir * 1.65;
+            tilt = Math.max(-34, Math.min(34, tilt));
+
+            if (Math.abs(tilt) <= 16) {
+              balSec += 0.05;
+              statusEl.textContent = '✨ Khay đang thăng bằng vững vàng!';
+              statusEl.className = 'text-xs sm:text-sm font-bold text-green-700 text-center';
+            } else {
+              balanceMistakeTicks++;
+              statusEl.textContent = tilt < 0 ? '⚠️ Khay nghiêng TRÁI! Đẩy PHẢI ngay!' : '⚠️ Khay nghiêng PHẢI! Đẩy TRÁI ngay!';
+              statusEl.className = 'text-xs sm:text-sm font-bold text-red-600 text-center';
+            }
+
+            const p = Math.min(100, Math.round((balSec / targetSec) * 100));
+            balPct.textContent = `${p}%`;
+            balBar.style.width = `${p}%`;
+
+            if (balSec >= targetSec) {
+              finished = true;
+              clearInterval(timer);
+              const bonus = (mistakesFrom3A === 0 && balanceMistakeTicks < 10) ? 15 : (mistakesFrom3A <= 1 ? 5 : 0);
+              const msg = bonus >= 15 ? '🌟 Bày trí & giữ khay tuyệt hảo!' : '🍽️ Khay món đã sẵn sàng phục vụ!';
+              this.close();
+              Game.onTrayFinished(bonus, msg);
+              return;
+            }
+          }
+
+          // Vẽ khung cân bằng khay
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#0f2537';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Sóng nền nhẹ
+          ctx.fillStyle = '#1b4965';
+          ctx.beginPath();
+          ctx.moveTo(0, 112);
+          for (let x = 0; x <= canvas.width; x += 40) {
+            ctx.lineTo(x, 112 + Math.sin(waveTime * 2 + x * 0.02) * (4 * stage.wavePower));
+          }
+          ctx.lineTo(canvas.width, canvas.height);
+          ctx.lineTo(0, canvas.height);
+          ctx.closePath();
+          ctx.fill();
+
+          // Thước cân bằng phía trên
+          ctx.fillStyle = '#334155';
+          ctx.beginPath();
+          ctx.roundRect(110, 14, 240, 14, 7);
+          ctx.fill();
+          ctx.fillStyle = '#22c55e';
+          ctx.fillRect(182, 14, 96, 14); // vùng xanh giữa
+          const dotX = 230 + (tilt / 34) * 110;
+          ctx.fillStyle = Math.abs(tilt) <= 16 ? '#fde047' : '#ef4444';
+          ctx.beginPath();
+          ctx.arc(dotX, 21, 9, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Khay & lồng bàn ở giữa
+          ctx.save();
+          ctx.translate(230, 96);
+          ctx.rotate((tilt * Math.PI) / 180);
+          // Khay đồng
+          ctx.fillStyle = '#d4a33b';
+          ctx.strokeStyle = '#785012';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(-85, -4, 170, 14, 6);
+          ctx.fill(); ctx.stroke();
+
+          // Đĩa thức ăn
+          ctx.font = '26px serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(recipe.icon, 0, -10);
+
+          // Lồng bàn bạc nếu đã đậy
+          if (clocheClosed) {
+            ctx.fillStyle = '#e2e8f0';
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(0, -4, 42, Math.PI, 0);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            // Núm cầm
+            ctx.fillStyle = '#94a3b8';
+            ctx.beginPath();
+            ctx.arc(0, -48, 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }, 50);
+
+        return () => {
+          finished = true;
+          clearInterval(timer);
+          window.removeEventListener('keydown', onKeyDown);
+          window.removeEventListener('keyup', onKeyUp);
+        };
+      },
+
+      /* ---------------------------------------------------------
+         BƯỚC 4: BÀN HỌC ĐÈN DẦU (CHỈNH ĐÈN + 3 BÀI HỌC TIẾNG PHÁP)
+         --------------------------------------------------------- */
+      runStep4_OilLampStudy(container, stage) {
+        let disposed = false;
+        let subCleanup = () => {};
+
+        // Trạng thái chung của cây đèn dầu suốt buổi học
+        const lampState = {
+          oil: 28,
+          lit: false,
+          wick: 32,
+          chimney: false,
+          windActive: false
+        };
+
+        const drawLampCanvas = (canvas, state) => {
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const t = performance.now() * 0.008;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Nền đêm tối hoặc sáng ấm tùy trạng thái đèn
+          const goodLight = state.lit && state.chimney && state.wick >= 45 && state.wick <= 72 && !state.windActive;
+          ctx.fillStyle = goodLight ? '#2a1d11' : '#111827';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          const cx = canvas.width / 2;
+
+          // Quầng sáng đèn
+          if (state.lit) {
+            const radius = (22 + state.wick * 0.45) * (state.windActive ? 0.65 : 1);
+            const g = ctx.createRadialGradient(cx, 48, 4, cx, 48, radius);
+            g.addColorStop(0, 'rgba(253, 224, 71, 0.72)');
+            g.addColorStop(1, 'rgba(253, 224, 71, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(cx, 48, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Chụp thủy tinh nếu đã lắp
+          if (state.chimney) {
+            ctx.fillStyle = 'rgba(224, 242, 254, 0.22)';
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.8)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(cx - 17, 16, 34, 48, 12);
+            ctx.fill(); ctx.stroke();
+          }
+
+          // Ngọn lửa bấc đèn
+          if (state.lit) {
+            const h = 10 + (state.wick / 100) * 18;
+            const flickX = (state.windActive ? 6 : 1.5) * Math.sin(t * (state.windActive ? 3.5 : 1.2));
+            ctx.fillStyle = state.wick > 74 ? '#f97316' : '#facc15';
+            ctx.beginPath();
+            ctx.moveTo(cx - 6, 56);
+            ctx.quadraticCurveTo(cx - 4, 56 - h * 0.6, cx + flickX, 56 - h);
+            ctx.quadraticCurveTo(cx + 4, 56 - h * 0.6, cx + 6, 56);
+            ctx.closePath();
+            ctx.fill();
+
+            // Khói muội nếu vặn bấc quá cao
+            if (state.wick > 74) {
+              ctx.fillStyle = 'rgba(75, 85, 99, 0.7)';
+              ctx.beginPath();
+              ctx.arc(cx + flickX, 20 - (t * 4) % 10, 4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else {
+            // Sợi bấc chưa cháy
+            ctx.strokeStyle = '#d6d3d1';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(cx, 58); ctx.lineTo(cx, 51);
+            ctx.stroke();
+          }
+
+          // Cổ đồng thau
+          ctx.fillStyle = '#c89b3c';
+          ctx.fillRect(cx - 14, 58, 28, 8);
+
+          // Bầu dầu hỏa thủy tinh
+          ctx.fillStyle = '#334155';
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(cx, 80, 24, 15, 0, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+
+          // Mực dầu hỏa bên trong
+          const oilH = (state.oil / 100) * 24;
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(cx, 80, 22, 13, 0, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.fillStyle = '#eab308';
+          ctx.fillRect(cx - 24, 93 - oilH, 48, oilH + 4);
+          ctx.restore();
+
+          // Đế đèn đồng
+          ctx.fillStyle = '#926218';
+          ctx.beginPath();
+          ctx.roundRect(cx - 22, 93, 44, 9, 4);
+          ctx.fill();
+        };
+
+        const switchSub = (fn) => {
+          if (disposed) return;
+          subCleanup();
+          container.innerHTML = '';
+          subCleanup = fn() || (() => {});
+        };
+
+        subCleanup = this.runStep4A_LampSetup(container, stage, lampState, drawLampCanvas, () => {
+          switchSub(() => this.runStep4B_StudyExercises(container, stage, lampState, drawLampCanvas));
+        });
+
+        return () => {
+          disposed = true;
+          subCleanup();
+        };
+      },
+
+      runStep4A_LampSetup(container, stage, lampState, drawLampCanvas, onLit) {
+        document.getElementById('mg-title').textContent = '🪔 Bước 4A: Thắp & Chỉnh Đèn Dầu Ban Đêm';
+        document.getElementById('mg-desc').textContent = 'Sau ca bếp dài, anh Văn Ba chuẩn bị cây đèn dầu để tranh thủ học tiếng Pháp trước khi ngủ.';
+
+        const box = document.createElement('div');
+        box.className = 'w-full bg-[#1e1b18] text-[#f6ebd6] border-4 border-[#5e351e] rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4';
+        box.innerHTML = `
+          <div class="flex flex-col items-center gap-1.5 shrink-0">
+            <canvas id="lamp-setup-canvas" width="110" height="112" class="rounded-xl border-2 border-[#c89b3c]"></canvas>
+            <div id="lamp-readout" class="text-[11px] font-bold text-amber-300 text-center">Đèn đang cạn dầu</div>
+          </div>
+          <div class="flex-1 w-full space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button id="btn-lamp-oil" class="btn-nautical py-2 px-3 text-xs">🛢️ Rót dầu hỏa (<span id="lbl-oil">28%</span>)</button>
+              <button id="btn-lamp-light" class="btn-nautical py-2 px-3 text-xs opacity-60">🔥 Châm lửa bấc đèn</button>
+            </div>
+            <div class="bg-black/35 border border-white/10 rounded-xl p-2.5">
+              <div class="flex justify-between text-xs mb-1">
+                <span>⚙️ Núm vặn bấc (Vùng chuẩn: 45%–72%)</span>
+                <span id="lbl-wick" class="font-bold text-amber-300">32%</span>
+              </div>
+              <input id="rng-wick" type="range" min="15" max="95" value="32" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 items-center">
+              <button id="btn-lamp-chimney" class="btn-nautical-secondary py-2 px-3 text-xs w-full sm:w-auto">🫧 Lắp chụp kính chắn gió</button>
+              <button id="btn-lamp-start-study" disabled class="btn-nautical py-2 px-4 text-xs flex-1 w-full">📖 Bắt đầu học tiếng Pháp ➡️</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(box);
+
+        const canvas = box.querySelector('#lamp-setup-canvas');
+        const readout = box.querySelector('#lamp-readout');
+        const btnOil = box.querySelector('#btn-lamp-oil');
+        const lblOil = box.querySelector('#lbl-oil');
+        const btnLight = box.querySelector('#btn-lamp-light');
+        const rngWick = box.querySelector('#rng-wick');
+        const lblWick = box.querySelector('#lbl-wick');
+        const btnChimney = box.querySelector('#btn-lamp-chimney');
+        const btnStart = box.querySelector('#btn-lamp-start-study');
+
+        let rafId = null;
+        let finished = false;
+
+        const checkReady = () => {
+          lblOil.textContent = `${lampState.oil}%`;
+          lblWick.textContent = `${lampState.wick}%`;
+          if (lampState.oil >= 60) btnLight.classList.remove('opacity-60');
+
+          const wickOk = lampState.wick >= 45 && lampState.wick <= 72;
+          const allOk = lampState.oil >= 60 && lampState.lit && wickOk && lampState.chimney;
+
+          if (lampState.oil < 60) {
+            readout.textContent = '1. Hãy rót thêm dầu hỏa (>60%)';
+            readout.className = 'text-[11px] font-bold text-amber-300 text-center';
+          } else if (!lampState.lit) {
+            readout.textContent = '2. Nhấn [Châm lửa] thắp sáng bấc!';
+            readout.className = 'text-[11px] font-bold text-amber-300 text-center';
+          } else if (!wickOk) {
+            readout.textContent = lampState.wick < 45 ? '⚠️ Bấc thấp quá, ánh sáng mờ!' : '💨 Bấc cao quá, bốc khói muội!';
+            readout.className = 'text-[11px] font-bold text-orange-300 text-center';
+          } else if (!lampState.chimney) {
+            readout.textContent = '3. Lắp chụp kính chắn gió biển!';
+            readout.className = 'text-[11px] font-bold text-sky-300 text-center';
+          } else {
+            readout.textContent = '✨ Ánh đèn vàng ấm sáng rõ!';
+            readout.className = 'text-[11px] font-bold text-green-400 text-center';
+          }
+
+          btnStart.disabled = !allOk;
+        };
+
+        btnOil.onclick = () => {
+          SoundEngine.playClick();
+          lampState.oil = Math.min(90, lampState.oil + 32);
+          if (lampState.oil >= 85) btnOil.disabled = true;
+          checkReady();
+        };
+
+        btnLight.onclick = () => {
+          if (lampState.oil < 60) {
+            SoundEngine.playError();
+            readout.textContent = '⚠️ Phải rót dầu hỏa trước mới châm lửa được!';
+            return;
+          }
+          SoundEngine.playSpark();
+          lampState.lit = true;
+          btnLight.disabled = true;
+          btnLight.textContent = '✅ Đã châm lửa';
+          checkReady();
+        };
+
+        rngWick.oninput = (e) => {
+          lampState.wick = parseInt(e.target.value, 10);
+          checkReady();
+        };
+
+        btnChimney.onclick = () => {
+          SoundEngine.playTray();
+          lampState.chimney = true;
+          btnChimney.disabled = true;
+          btnChimney.textContent = '✅ Đã lắp chụp kính';
+          checkReady();
+        };
+
+        btnStart.onclick = () => {
+          if (btnStart.disabled || finished) return;
+          finished = true;
+          SoundEngine.playBell();
+          onLit();
+        };
+
+        const loop = () => {
+          if (finished) return;
+          drawLampCanvas(canvas, lampState);
+          rafId = requestAnimationFrame(loop);
+        };
+        checkReady();
+        rafId = requestAnimationFrame(loop);
+
+        return () => {
+          finished = true;
+          cancelAnimationFrame(rafId);
+        };
+      },
+
+      runStep4B_StudyExercises(container, stage, lampState, drawLampCanvas) {
+        let partIdx = 0; // 0: Ghép từ, 1: Ghép chữ cái, 2: Đối thoại & Lịch sử
+        let windEventsLeft = stage.windEventCount || 0;
+        let finished = false;
+        let rafId = null;
+
+        const box = document.createElement('div');
+        box.className = 'w-full space-y-3';
+        box.innerHTML = `
+          <!-- Thanh Đèn Dầu đang thắp sáng -->
+          <div id="study-lamp-bar" class="flex items-center justify-between gap-3 bg-[#231912] text-[#f6ebd6] border-2 border-[#c89b3c] rounded-xl px-3 py-2">
+            <div class="flex items-center gap-2.5">
+              <canvas id="lamp-mini-canvas" width="54" height="58" class="rounded-lg border border-[#c89b3c]/60 shrink-0"></canvas>
+              <div>
+                <div id="lamp-bar-status" class="text-xs font-bold text-amber-300">🪔 Ánh đèn dầu đang sáng rõ (45%–72%)</div>
+                <div class="text-[11px] text-[#e6d3b1]">Hoàn thành 3 bài học tiếng Pháp của chặng: <span id="study-step-badge" class="font-bold text-yellow-300">Phần 1/3</span></div>
+              </div>
+            </div>
+            <button id="btn-trim-wick" class="btn-nautical-secondary px-2.5 py-1.5 text-[11px] hidden shrink-0">🕯️ Khêu bấc / Che gió</button>
+          </div>
+
+          <!-- Bàn học dưới ánh đèn dầu -->
+          <div id="study-desk" class="lamp-desk-lit border-2 border-[#c89b3c] rounded-2xl p-3.5 sm:p-4 space-y-3"></div>
+        `;
+        container.appendChild(box);
+
+        const miniCanvas = box.querySelector('#lamp-mini-canvas');
+        const lampBarStatus = box.querySelector('#lamp-bar-status');
+        const stepBadge = box.querySelector('#study-step-badge');
+        const btnTrimWick = box.querySelector('#btn-trim-wick');
+        const deskEl = box.querySelector('#study-desk');
+
+        const setWindState = (active) => {
+          lampState.windActive = active;
+          if (active) {
+            deskEl.classList.remove('lamp-desk-lit');
+            deskEl.classList.add('lamp-desk-dim');
+            lampBarStatus.textContent = '🌬️ Gió biển lùa làm đèn chập chờn! Hãy khêu bấc lại!';
+            lampBarStatus.className = 'text-xs font-bold text-orange-300 animate-pulse';
+            btnTrimWick.classList.remove('hidden');
+            btnTrimWick.classList.add('btn-nautical');
+            btnTrimWick.classList.remove('btn-nautical-secondary');
+          } else {
+            deskEl.classList.remove('lamp-desk-dim');
+            deskEl.classList.add('lamp-desk-lit');
+            lampBarStatus.textContent = '🪔 Ánh đèn dầu đang tỏa sáng ấm áp';
+            lampBarStatus.className = 'text-xs font-bold text-amber-300';
+            btnTrimWick.classList.add('hidden');
+          }
+        };
+
+        btnTrimWick.onclick = () => {
+          SoundEngine.playSpark();
+          setWindState(false);
+          Game.score += 5;
+          Game.updateUI();
+          Game.showToast('🪔 Đã khêu lại bấc đèn sáng rõ! (+5 điểm)');
+        };
+
+        const maybeTriggerWind = () => {
+          if (windEventsLeft > 0 && !lampState.windActive) {
+            windEventsLeft--;
+            setWindState(true);
+          }
+        };
+
+        /* --- PHẦN 1/3: GHÉP CẶP TỪ VỰNG "VIẾT LÊN TAY & SỔ TAY" --- */
+        const renderPart1_Match = () => {
+          partIdx = 0;
+          stepBadge.textContent = 'Phần 1/3: Viết từ vựng';
+          document.getElementById('mg-title').textContent = '✍️ Bài 1/3: Ghi nhớ từ vựng lên cánh tay & sổ tay';
+          document.getElementById('mg-desc').textContent = 'Ghép mỗi từ tiếng Pháp với nghĩa tiếng Việt tương ứng (có thể bấm 🔊 để nghe đọc mẫu).';
+
+          const frList = [...stage.vocab].sort(() => Math.random() - 0.5);
+          const viList = [...stage.vocab].sort(() => Math.random() - 0.5);
+          let selectedFr = null;
+          let selectedVi = null;
+          const matchedIds = new Set();
+
+          deskEl.innerHTML = `
+            <div class="grid grid-cols-2 gap-3">
+              <div id="match-fr-col" class="space-y-2"></div>
+              <div id="match-vi-col" class="space-y-2"></div>
+            </div>
+            <div class="bg-[#fff9ec]/90 border border-[#c89b3c] rounded-xl p-2.5">
+              <div class="text-[11px] font-bold text-[#7c5124] mb-1">✍️ Ghi chú mực trên cánh tay & sổ tay anh Văn Ba:</div>
+              <div id="arm-notes" class="flex flex-wrap gap-1.5 text-xs min-h-[26px]">
+                <span class="text-[#7c5124]/70 italic">Ghép đúng các cặp từ để ghi chép...</span>
+              </div>
+            </div>
+            <div class="text-right hidden" id="part1-next-wrap">
+              <button id="btn-part1-next" class="btn-nautical px-5 py-2 text-xs sm:text-sm">Tiếp tục: Luyện ghép chữ (2/3) ➡️</button>
+            </div>
+          `;
+
+          const frCol = deskEl.querySelector('#match-fr-col');
+          const viCol = deskEl.querySelector('#match-vi-col');
+          const armNotes = deskEl.querySelector('#arm-notes');
+          const nextWrap = deskEl.querySelector('#part1-next-wrap');
+
+          const tryMatch = () => {
+            if (!selectedFr || !selectedVi) return;
+            if (selectedFr === selectedVi) {
+              SoundEngine.playMatch();
+              matchedIds.add(selectedFr);
+              const wordObj = stage.vocab.find(v => v.id === selectedFr);
+              selectedFr = null;
+              selectedVi = null;
+              renderCols();
+
+              // Cập nhật ghi chú trên tay
+              armNotes.innerHTML = Array.from(matchedIds).map(id => {
+                const w = stage.vocab.find(v => v.id === id);
+                return `<span class="px-2 py-0.5 rounded-md bg-amber-100 border border-amber-500 font-bold text-[#1b344d]">${w.fr} = ${w.vi}</span>`;
+              }).join('');
+
+              if (matchedIds.size === stage.vocab.length) {
+                Game.score += 15;
+                Game.updateUI();
+                nextWrap.classList.remove('hidden');
+              }
+            } else {
+              SoundEngine.playError();
+              const wrongFr = selectedFr;
+              const wrongVi = selectedVi;
+              selectedFr = null;
+              selectedVi = null;
+              renderCols(wrongFr, wrongVi);
+            }
+          };
+
+          const renderCols = (shakeFr = null, shakeVi = null) => {
+            frCol.innerHTML = '';
+            viCol.innerHTML = '';
+
+            frList.forEach(v => {
+              const isMatched = matchedIds.has(v.id);
+              const isSel = selectedFr === v.id;
+              const row = document.createElement('div');
+              row.className = `flex items-center gap-1 rounded-xl border-2 p-2 transition-all ${
+                isMatched ? 'bg-green-100 border-green-500 text-green-900' :
+                (isSel ? 'bg-amber-100 border-amber-600 shadow' : 'bg-[#fffdf7] border-[#c89b3c] hover:bg-amber-50')
+              } ${shakeFr === v.id ? 'shake border-red-500' : ''}`;
+
+              const btnWord = document.createElement('button');
+              btnWord.type = 'button';
+              btnWord.disabled = isMatched;
+              btnWord.className = 'flex-1 text-left cursor-pointer';
+              btnWord.innerHTML = `<div class="font-bold text-xs sm:text-sm text-[#1b344d]">${v.fr}</div><div class="text-[10px] text-[#7c5124]">${v.ipa}</div>`;
+              btnWord.onclick = () => {
+                SoundEngine.playClick();
+                selectedFr = v.id;
+                renderCols();
+                tryMatch();
+              };
+
+              const btnSpeak = document.createElement('button');
+              btnSpeak.type = 'button';
+              btnSpeak.className = 'px-1.5 py-1 rounded-lg bg-[#1b344d] text-[#f0d58c] text-xs shrink-0';
+              btnSpeak.textContent = '🔊';
+              btnSpeak.title = 'Nghe phát âm';
+              btnSpeak.onclick = (e) => {
+                e.stopPropagation();
+                SoundEngine.speakFrench(v.fr);
+              };
+
+              row.appendChild(btnWord);
+              row.appendChild(btnSpeak);
+              frCol.appendChild(row);
+            });
+
+            viList.forEach(v => {
+              const isMatched = matchedIds.has(v.id);
+              const isSel = selectedVi === v.id;
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.disabled = isMatched;
+              btn.className = `w-full text-left rounded-xl border-2 p-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                isMatched ? 'bg-green-100 border-green-500 text-green-900' :
+                (isSel ? 'bg-amber-100 border-amber-600 shadow' : 'bg-[#fffdf7] border-[#c89b3c] hover:bg-amber-50 text-[#2a1d14]')
+              } ${shakeVi === v.id ? 'shake border-red-500' : ''}`;
+              btn.textContent = `${isMatched ? '✓ ' : ''}${v.vi}`;
+              btn.onclick = () => {
+                SoundEngine.playClick();
+                selectedVi = v.id;
+                renderCols();
+                tryMatch();
+              };
+              viCol.appendChild(btn);
+            });
+          };
+
+          renderCols();
+          deskEl.querySelector('#btn-part1-next').onclick = () => {
+            SoundEngine.playClick();
+            renderPart2_BuildWords();
+          };
+        };
+
+        /* --- PHẦN 2/3: LUYỆN GHÉP CHỮ CÁI TIẾNG PHÁP --- */
+        const renderPart2_BuildWords = () => {
+          partIdx = 1;
+          stepBadge.textContent = 'Phần 2/3: Luyện viết từ';
+          document.getElementById('mg-title').textContent = '🔤 Bài 2/3: Ghép chữ cái tiếng Pháp';
+          document.getElementById('mg-desc').textContent = 'Sắp xếp đúng các chữ cái tiếng Pháp theo nghĩa tiếng Việt bên dưới.';
+          maybeTriggerWind();
+
+          let wordCursor = 0;
+
+          const setupWord = () => {
+            const targetId = stage.wordBuildIds[wordCursor];
+            const wordObj = stage.vocab.find(v => v.id === targetId);
+            const targetLetters = wordObj.word.split('');
+            const decoyPool = ['A', 'E', 'O', 'R', 'S', 'T', 'N', 'L'].filter(ch => !targetLetters.includes(ch));
+            const tiles = [...targetLetters, decoyPool[0], decoyPool[1]]
+              .map((ch, idx) => ({ id: `${idx}_${ch}`, ch, used: false }))
+              .sort(() => Math.random() - 0.5);
+            const slots = Array(targetLetters.length).fill(null);
+
+            deskEl.innerHTML = `
+              <div class="text-center space-y-1">
+                <div class="text-[11px] font-bold uppercase text-[#7c5124]">Từ cần ghép (${wordCursor + 1}/${stage.wordBuildIds.length})</div>
+                <div class="font-serif-title text-xl font-extrabold text-[#1b344d]">“${wordObj.vi}” <span class="text-xs font-normal text-[#5e351e]">${wordObj.ipa}</span></div>
+                <button id="btn-wb-speak" class="btn-nautical-secondary px-3 py-1 text-xs">🔊 Nghe phát âm mẫu</button>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-1.5 py-2" id="wb-slots"></div>
+              <div id="wb-feedback" class="text-xs font-bold text-center min-h-[18px] text-[#5e351e]">Chạm các chữ cái bên dưới để ghép từ!</div>
+              <div class="flex flex-wrap items-center justify-center gap-2" id="wb-tiles"></div>
+              <div class="flex justify-center gap-2 pt-1">
+                <button id="btn-wb-hint" class="btn-nautical-secondary px-3 py-1.5 text-xs">💡 Gợi ý 1 chữ</button>
+                <button id="btn-wb-clear" class="btn-nautical-secondary px-3 py-1.5 text-xs">🧹 Xóa ghép lại</button>
+              </div>
+            `;
+
+            deskEl.querySelector('#btn-wb-speak').onclick = () => SoundEngine.speakFrench(wordObj.fr);
+            const slotsEl = deskEl.querySelector('#wb-slots');
+            const tilesEl = deskEl.querySelector('#wb-tiles');
+            const fbEl = deskEl.querySelector('#wb-feedback');
+
+            const renderBoard = () => {
+              slotsEl.innerHTML = `<span class="px-2.5 py-1.5 rounded-lg bg-[#1b344d] text-[#f0d58c] font-bold text-sm">${wordObj.article}</span>`;
+              slots.forEach((tileObj, idx) => {
+                const sBtn = document.createElement('button');
+                sBtn.type = 'button';
+                sBtn.className = `w-9 h-10 rounded-lg border-2 font-bold text-sm flex items-center justify-center transition-all ${
+                  tileObj ? 'bg-amber-100 border-amber-600 text-[#1b344d] cursor-pointer' : 'bg-[#fffdf7] border-dashed border-[#b38327] text-transparent'
+                }`;
+                sBtn.textContent = tileObj ? tileObj.ch : '_';
+                sBtn.onclick = () => {
+                  if (!tileObj) return;
+                  SoundEngine.playClick();
+                  tileObj.used = false;
+                  slots[idx] = null;
+                  renderBoard();
+                };
+                slotsEl.appendChild(sBtn);
+              });
+
+              tilesEl.innerHTML = '';
+              tiles.forEach(t => {
+                const tBtn = document.createElement('button');
+                tBtn.type = 'button';
+                tBtn.disabled = t.used;
+                tBtn.className = `w-9 h-10 rounded-lg border-2 font-bold text-sm transition-all ${
+                  t.used ? 'bg-gray-200 border-gray-300 text-gray-400 opacity-45' : 'bg-[#fffdf7] border-[#c89b3c] hover:bg-amber-50 text-[#2a1d14] shadow-xs cursor-pointer'
+                }`;
+                tBtn.textContent = t.ch;
+                tBtn.onclick = () => {
+                  const emptyIdx = slots.findIndex(x => x === null);
+                  if (emptyIdx === -1) return;
+                  SoundEngine.playClick();
+                  t.used = true;
+                  slots[emptyIdx] = t;
+                  renderBoard();
+                  checkWordComplete();
+                };
+                tilesEl.appendChild(tBtn);
+              });
+            };
+
+            const checkWordComplete = () => {
+              if (slots.some(x => x === null)) return;
+              const formed = slots.map(x => x.ch).join('');
+              if (formed === wordObj.word) {
+                SoundEngine.playSelectRight();
+                Game.score += 10;
+                Game.updateUI();
+                fbEl.textContent = `🌟 Chính xác: ${wordObj.fr}! (+10 điểm)`;
+                fbEl.className = 'text-xs font-bold text-center min-h-[18px] text-green-700';
+                setTimeout(() => {
+                  if (finished) return;
+                  wordCursor++;
+                  if (wordCursor < stage.wordBuildIds.length) setupWord();
+                  else renderPart3_Dialogue();
+                }, 650);
+              } else {
+                SoundEngine.playError();
+                fbEl.textContent = '❌ Chưa đúng thứ tự chữ cái! Hãy nhấn vào ô để sửa hoặc bấm Xóa.';
+                fbEl.className = 'text-xs font-bold text-center min-h-[18px] text-red-600';
+                slotsEl.classList.add('shake');
+                setTimeout(() => slotsEl.classList.remove('shake'), 380);
+              }
+            };
+
+            deskEl.querySelector('#btn-wb-clear').onclick = () => {
+              SoundEngine.playClick();
+              tiles.forEach(t => { t.used = false; });
+              slots.fill(null);
+              fbEl.textContent = 'Hãy ghép lại từ nhé!';
+              fbEl.className = 'text-xs font-bold text-center min-h-[18px] text-[#5e351e]';
+              renderBoard();
+            };
+
+            deskEl.querySelector('#btn-wb-hint').onclick = () => {
+              const targetIdx = slots.findIndex((s, i) => s === null || s.ch !== targetLetters[i]);
+              if (targetIdx === -1) return;
+              if (slots[targetIdx]) {
+                slots[targetIdx].used = false;
+                slots[targetIdx] = null;
+              }
+              const neededChar = targetLetters[targetIdx];
+              const freeTile = tiles.find(t => !t.used && t.ch === neededChar);
+              if (freeTile) {
+                SoundEngine.playClick();
+                freeTile.used = true;
+                slots[targetIdx] = freeTile;
+                renderBoard();
+                checkWordComplete();
+              }
+            };
+
+            renderBoard();
+          };
+
+          setupWord();
+        };
+
+        /* --- PHẦN 3/3: ĐỐI THOẠI TRÊN TÀU & TƯ LIỆU LỊCH SỬ --- */
+        const renderPart3_Dialogue = () => {
+          partIdx = 2;
+          stepBadge.textContent = 'Phần 3/3: Giao tiếp & Lịch sử';
+          document.getElementById('mg-title').textContent = '💬 Bài 3/3: Giao tiếp trên tàu & Tư liệu 1911';
+          document.getElementById('mg-desc').textContent = 'Vận dụng các từ vừa học để hiểu câu nói của đồng nghiệp trên tàu!';
+          maybeTriggerWind();
+
+          const dlg = stage.studyDialogue;
+          const opts = dlg.options
+            .map((text, idx) => ({ text, isCorrect: idx === dlg.correctIndex }))
+            .sort(() => Math.random() - 0.5);
+
+          deskEl.innerHTML = `
+            <div class="bg-[#fff9ec] border-2 border-[#c89b3c] rounded-xl p-3.5 text-center space-y-2">
+              <div class="text-xs font-bold text-[#7c5124]">${dlg.speaker}</div>
+              <div class="font-serif-title text-base sm:text-lg font-bold text-[#1b344d] italic">${dlg.frLine}</div>
+              <button id="btn-dlg-speak" class="btn-nautical-secondary px-3 py-1 text-xs">🔊 Nghe câu tiếng Pháp</button>
+              <div class="text-xs sm:text-sm font-bold text-[#3b2012] pt-1">${dlg.question}</div>
+              <div id="dlg-opts" class="grid grid-cols-1 gap-2 pt-1"></div>
+            </div>
+            <div id="dlg-fact" class="hidden bg-[#eef5f8] border-2 border-[#1b344d] rounded-xl p-3.5 space-y-2.5">
+              <div id="dlg-res-title" class="font-bold text-sm text-[#1b344d]"></div>
+              <p class="text-xs sm:text-sm text-[#1e293b] italic border-l-4 border-[#c89b3c] pl-3 py-1">${dlg.fact}</p>
+              <div class="text-xs font-bold text-green-800 bg-green-100 border border-green-400 rounded-lg px-3 py-1.5 text-center">
+                📓 Đã lưu thêm 4 từ vựng chặng ${stage.id} vào Sổ Tay Anh Văn Ba!
+              </div>
+              <div class="text-center pt-1">
+                <button id="btn-finish-stage" class="btn-nautical px-7 py-2.5 text-sm sm:text-base">Hoàn thành chặng ➡️</button>
+              </div>
+            </div>
+          `;
+
+          deskEl.querySelector('#btn-dlg-speak').onclick = () => {
+            SoundEngine.speakFrench(dlg.frLine.replace(/[“”"]/g, ''));
+          };
+
+          const optsEl = deskEl.querySelector('#dlg-opts');
+          opts.forEach((opt, idx) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn-nautical-secondary py-2 px-3.5 text-xs sm:text-sm text-left';
+            b.textContent = `${String.fromCharCode(65 + idx)}. ${opt.text}`;
+            b.onclick = () => {
+              optsEl.querySelectorAll('button').forEach(btn => { btn.disabled = true; });
+              const resTitle = deskEl.querySelector('#dlg-res-title');
+              if (opt.isCorrect) {
+                SoundEngine.playBell();
+                Game.score += 25;
+                resTitle.textContent = '🌟 Xuất sắc! Bạn đã hiểu trọn vẹn câu giao tiếp (+25 điểm)';
+              } else {
+                SoundEngine.playError();
+                Game.score += 10;
+                const correctText = opts.find(o => o.isCorrect).text;
+                resTitle.textContent = `📝 Ý nghĩa đúng: "${correctText}" (+10 điểm nỗ lực)`;
+              }
+              Game.unlockStageVocab(stage);
+              deskEl.querySelector('#dlg-fact').classList.remove('hidden');
+            };
+            optsEl.appendChild(b);
+          });
+
+          deskEl.querySelector('#btn-finish-stage').onclick = () => {
+            if (finished) return;
+            finished = true;
+            this.close();
+            Game.showStageClear();
+          };
+        };
+
+        const loop = () => {
+          if (finished) return;
+          drawLampCanvas(miniCanvas, lampState);
+          rafId = requestAnimationFrame(loop);
+        };
+
+        renderPart1_Match();
+        rafId = requestAnimationFrame(loop);
+
+        return () => {
+          finished = true;
+          cancelAnimationFrame(rafId);
+        };
+      }
+    };
+
+    // Khởi tạo toàn bộ trò chơi khi trang tải xong
+    window.onload = () => {
+      Controls.init();
+      KitchenWorld.init();
+      Game.updateUI();
+    };
+  </script>
+</body>
+</html>
